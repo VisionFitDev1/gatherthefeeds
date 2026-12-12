@@ -111,13 +111,31 @@ export default function MoveCarousel({ plan, currentIndex, round }: MoveCarousel
   return (
     <div className="w-full shrink-0 pt-2">
       <div
-        className="relative h-[212px] w-full overflow-hidden select-none"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Workout move carousel"
+        tabIndex={0}
+        className="relative h-[212px] w-full overflow-hidden select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8FF3D]/60"
         style={{ touchAction: 'pan-y' }}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={finishDrag}
         onPointerCancel={finishDrag}
-        aria-label="Workout move carousel"
+        onKeyDown={(e) => {
+          if ((e.target as HTMLElement).closest('a')) return
+          if (e.key === 'ArrowLeft') {
+            e.preventDefault()
+            setPreviewIndex(displayedIndex - 1)
+          } else if (e.key === 'ArrowRight') {
+            e.preventDefault()
+            setPreviewIndex(displayedIndex + 1)
+          } else if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
+            if (displayedIndex !== currentIndex) {
+              e.preventDefault()
+              setPreview(null)
+            }
+          }
+        }}
       >
         {slots.map((slotIndex) => {
           const delta = slotIndex - displayedIndex

@@ -33,7 +33,11 @@ function useStored<T>(key: string, initial: T) {
     }
   })
   useEffect(() => {
-    localStorage.setItem(key, JSON.stringify(v))
+    try {
+      localStorage.setItem(key, JSON.stringify(v))
+    } catch {
+      // storage unavailable; keep in-memory state
+    }
   }, [key, v])
   return [v, setV] as const
 }

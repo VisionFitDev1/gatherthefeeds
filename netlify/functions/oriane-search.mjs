@@ -116,7 +116,9 @@ function extractAmountAndName(line) {
   if (
     /^(save|follow|comment|link|dm|subscribe|like|share|complete|repeat|rest|warm[\s-]?up|cool[\s-]?down|workout:?|exercises?:?|wearing|outfit|shop)\b/i.test(
       cleaned,
-    )
+    ) ||
+    /^\d+\s*(?:[-–]\s*\d+\s*)?(?:sets?|rounds?|circuits?|min(?:ute)?s?|sec(?:ond)?s?)\b/i.test(cleaned) ||
+    /\brest\b/i.test(cleaned)
   ) {
     return null
   }

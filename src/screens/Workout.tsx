@@ -414,6 +414,7 @@ export default function Workout() {
       advanceAfterMove(session, {
         moveIndex: session.moveIndex,
         round: session.round,
+        side: session.side,
         reps: repsValue,
         weightKg,
       })

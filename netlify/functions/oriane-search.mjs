@@ -2,7 +2,7 @@ const ORIANE_ENDPOINT = 'https://connect.oriane.xyz/rest/contents/search'
 
 const FOCUS_KEYWORDS = {
   full: 'full body workout',
-  upper: 'upper body dumbbell workout',
+  upper: 'upper body workout',
   lower: 'leg glute workout',
   core: 'core ab workout',
   push: 'push chest shoulder workout',

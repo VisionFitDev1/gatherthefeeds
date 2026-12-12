@@ -58,7 +58,7 @@ export default function Workout() {
   const ring = secs && left !== null ? left / secs : 0
 
   return (
-    <div className="flex h-full flex-col bg-ink">
+    <div className="no-scrollbar flex h-full flex-col overflow-y-auto bg-ink">
       <div className="px-5 pt-10">
         <div className="flex items-center justify-between">
           <button onClick={() => nav(-1)} className="text-[15px] font-semibold text-mute hover:text-white">
@@ -79,7 +79,7 @@ export default function Workout() {
         </div>
       </div>
 
-      <button onClick={secs === null ? advance : undefined} className="flex flex-1 flex-col items-center justify-center px-6 text-center">
+      <button onClick={secs === null ? advance : undefined} className="flex flex-1 shrink-0 flex-col items-center justify-center px-6 py-4 text-center">
         <p className="text-[13px] font-bold tracking-[.12em] text-mute">
           MOVE {cur.i + 1} OF {plan.moves.length}
         </p>

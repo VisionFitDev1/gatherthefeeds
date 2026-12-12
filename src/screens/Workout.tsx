@@ -83,6 +83,7 @@ export default function Workout() {
         href={plan.url}
         target="_blank"
         rel="noreferrer"
+        onClick={() => setPaused(true)}
         className="relative mx-5 mt-4 block h-[200px] shrink-0 overflow-hidden rounded-[22px] bg-card"
       >
         <Thumb post={plan} className="h-full w-full" style={{ objectPosition: 'center 30%' }} />

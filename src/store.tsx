@@ -119,15 +119,15 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const getPlanById = (id: string | undefined) => {
     if (!id) return undefined
-    return livePlans.find((p) => p.id === id) ?? PLANS.find((p) => p.id === id)
+    return PLANS.find((p) => p.id === id) ?? livePlans.find((p) => p.id === id)
   }
 
   const todayPlan = useMemo(() => {
     if (activePlanId) {
       const found =
-        livePlans.find((p) => p.id === activePlanId) ??
         matchResult.plans.find((p) => p.id === activePlanId) ??
-        PLANS.find((p) => p.id === activePlanId)
+        PLANS.find((p) => p.id === activePlanId) ??
+        livePlans.find((p) => p.id === activePlanId)
       if (found) return found
     }
     return matchResult.plans[0] ?? PLANS[0]

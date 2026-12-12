@@ -56,7 +56,6 @@ export default function Today() {
       })
       setOrianeResults(res.plans)
       if (res.plans.length > 0) {
-        addLivePlans(res.plans)
         setOrianeSummary(`Found ${res.plans.length} playable workout${res.plans.length === 1 ? '' : 's'} from ${formatCount(res.totalMatches)} Oriane videos`)
       } else {
         setOrianeSummary(null)

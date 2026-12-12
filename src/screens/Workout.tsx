@@ -110,6 +110,23 @@ function createInitialSession(plan: Plan): WorkoutSession {
   }
 }
 
+function countCompletedRounds(plan: Plan, log: SetLogEntry[]): number {
+  let completed = 0
+  for (let r = 1; r <= plan.rounds; r += 1) {
+    const allDone = plan.moves.every((move, moveIndex) => {
+      const target = parseTarget(move.amount)
+      if (target.type === 'reps' && target.perSide) {
+        const hasL = log.some((e) => e.round === r && e.moveIndex === moveIndex && e.side === 'L')
+        const hasR = log.some((e) => e.round === r && e.moveIndex === moveIndex && e.side === 'R')
+        return hasL && hasR
+      }
+      return log.some((e) => e.round === r && e.moveIndex === moveIndex)
+    })
+    if (allDone) completed += 1
+  }
+  return completed
+}
+
 function durationForPhase(plan: Plan | undefined, phase: WorkoutPhase, moveIndex: number): number {
   if (!plan) return 0
   if (phase === 'getReady') return 3000
@@ -184,12 +201,7 @@ export default function Workout() {
         return
       }
       const totalReps = s.log.reduce((sum, entry) => sum + (entry.reps ?? 0), 0)
-      const fullRounds =
-        completedRoundsOverride ??
-        Math.max(
-          s.log.length > 0 ? 1 : 0,
-          Math.floor(s.log.length / Math.max(1, plan.moves.length)),
-        )
+      const fullRounds = completedRoundsOverride ?? countCompletedRounds(plan, s.log)
       const completed: CompletedSession = {
         id: `${plan.id}-${Date.now()}`,
         planId: plan.id,

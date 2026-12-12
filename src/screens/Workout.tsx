@@ -87,7 +87,10 @@ export default function Workout() {
         className="relative mx-5 mt-4 block h-[280px] shrink-0 overflow-hidden rounded-[22px] bg-card"
       >
         {cur.m.frame ? (
-          <img src={`${import.meta.env.BASE_URL}${cur.m.frame}`} alt={cur.m.name} className="h-full w-full object-cover" style={{ objectPosition: 'center 38%' }} />
+          <>
+            <img src={`${import.meta.env.BASE_URL}${cur.m.frame}`} alt="" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-60 blur-xl" />
+            <img src={`${import.meta.env.BASE_URL}${cur.m.frame}`} alt={cur.m.name} className="relative h-full w-full object-contain" />
+          </>
         ) : (
           <Thumb post={plan} className="h-full w-full" style={{ objectPosition: 'center 30%' }} />
         )}

@@ -1,5 +1,4 @@
-import { useState } from 'react'
-import { Navigate, useNavigate } from 'react-router-dom'
+import { Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import { equipmentLabel, summary } from '../data'
 import { useStore } from '../store'
 import { AlsoOn, CreatorMeta, GhostButton, MoveRows, PrimaryButton, Screen, Thumb, WatchLink } from '../ui'
@@ -7,7 +6,9 @@ import { AlsoOn, CreatorMeta, GhostButton, MoveRows, PrimaryButton, Screen, Thum
 export default function Today() {
   const { feed, saved, toggleSaved, prefs, onboarded } = useStore()
   const nav = useNavigate()
-  const [i, setI] = useState(0)
+  const [params, setParams] = useSearchParams()
+  const i = Math.min(Math.max(0, Number(params.get('i')) || 0), Math.max(0, feed.length - 1))
+  const setI = (n: number) => setParams({ i: String(n) }, { replace: true })
   if (!onboarded) return <Navigate to="/" replace />
   if (!feed.length) return <Navigate to="/caught-up" replace />
   const plan = feed[i]

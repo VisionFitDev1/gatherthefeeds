@@ -3,11 +3,11 @@ import { type Focus } from '../data'
 import { useStore } from '../store'
 import { PhotoTile, Pill, PrimaryButton, SafeArea, StepIndicator } from '../ui'
 
-const TILES: { id: Focus; label: string; image: string }[] = [
-  { id: 'upper', label: 'Upper body', image: 'assets/5_thumb.webp' },
-  { id: 'lower', label: 'Lower body', image: 'assets/6_thumb.webp' },
-  { id: 'full', label: 'Full body', image: 'assets/0_thumb.webp' },
-  { id: 'core', label: 'Core', image: 'assets/8_thumb.webp' },
+const TILES: { id: Focus; label: string; image: string; objectPosition: string }[] = [
+  { id: 'upper', label: 'Upper body', image: 'assets/o1_upper.jpg', objectPosition: '50% 25%' },
+  { id: 'lower', label: 'Lower body', image: 'assets/o1_lower.jpg', objectPosition: '50% 38%' },
+  { id: 'full', label: 'Full body', image: 'assets/o1_full.jpg', objectPosition: '50% 35%' },
+  { id: 'core', label: 'Core', image: 'assets/o1_core.jpg', objectPosition: '50% 50%' },
 ]
 
 const SPLITS: { id: Focus; label: string }[] = [
@@ -46,6 +46,7 @@ export default function OnboardingFocus() {
               key={t.id}
               image={t.image}
               label={t.label}
+              objectPosition={t.objectPosition}
               selected={answers.focus === t.id}
               onClick={() => pick(t.id)}
             />

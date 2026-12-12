@@ -244,11 +244,13 @@ export function OptionRow({
 export function PhotoTile({
   image,
   label,
+  objectPosition,
   selected = false,
   onClick,
 }: {
   image: string
   label: string
+  objectPosition?: string
   selected?: boolean
   onClick?: () => void
 }) {
@@ -261,7 +263,13 @@ export function PhotoTile({
         selected ? 'ring-[3px] ring-[var(--accent)]' : 'ring-1 ring-white/10'
       }`}
     >
-      <FallbackImg src={image} initial={label} alt={label} className="h-full w-full" />
+      <FallbackImg
+        src={image}
+        initial={label}
+        alt={label}
+        className="h-full w-full"
+        style={objectPosition ? { objectPosition } : undefined}
+      />
       <div
         className="pointer-events-none absolute inset-0"
         style={{ background: 'linear-gradient(to bottom, rgba(0,0,0,0.05) 30%, rgba(0,0,0,0.72) 100%)' }}

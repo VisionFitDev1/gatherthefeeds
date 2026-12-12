@@ -56,6 +56,9 @@ interface Store {
   todayPlan: Plan
   activePlanId: string | null
   setActivePlanId: (id: string | null) => void
+  livePlans: Plan[]
+  addLivePlans: (incoming: Plan[]) => void
+  getPlanById: (id: string | undefined) => Plan | undefined
   saved: string[]
   toggleSaved: (id: string) => void
   session: WorkoutSession | null
@@ -96,6 +99,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [onboarded, setOnboarded] = useStored<boolean>('ff.v9.onboarded', false)
   const [excludedCreators, setExcludedCreators] = useStored<string[]>('ff.v9.excludedCreators', [])
   const [activePlanId, setActivePlanId] = useStored<string | null>('ff.v9.activePlanId', null)
+  const [livePlans, setLivePlans] = useStored<Plan[]>('ff.v9.livePlans', [])
   const [saved, setSaved] = useStored<string[]>('ff.v9.saved', [])
   const [session, setSession] = useStored<WorkoutSession | null>('ff.v9.session', null)
   const [history, setHistory] = useStored<CompletedSession[]>('ff.v9.history', [])
@@ -113,13 +117,21 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     return matchPlans(answers, hasEquipmentMatch ? eligible : PLANS)
   }, [answers, excludedCreators])
 
+  const getPlanById = (id: string | undefined) => {
+    if (!id) return undefined
+    return livePlans.find((p) => p.id === id) ?? PLANS.find((p) => p.id === id)
+  }
+
   const todayPlan = useMemo(() => {
     if (activePlanId) {
-      const found = matchResult.plans.find((p) => p.id === activePlanId) ?? PLANS.find((p) => p.id === activePlanId)
+      const found =
+        livePlans.find((p) => p.id === activePlanId) ??
+        matchResult.plans.find((p) => p.id === activePlanId) ??
+        PLANS.find((p) => p.id === activePlanId)
       if (found) return found
     }
     return matchResult.plans[0] ?? PLANS[0]
-  }, [activePlanId, matchResult.plans])
+  }, [activePlanId, livePlans, matchResult.plans])
 
   const value: Store = {
     answers,
@@ -136,6 +148,15 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     todayPlan,
     activePlanId,
     setActivePlanId,
+    livePlans,
+    addLivePlans: (incoming) =>
+      setLivePlans((prev) => {
+        const byId = new Map<string, Plan>()
+        for (const p of incoming) byId.set(p.id, p)
+        for (const p of prev) if (!byId.has(p.id)) byId.set(p.id, p)
+        return [...byId.values()].slice(0, 30)
+      }),
+    getPlanById,
     saved,
     toggleSaved: (id) =>
       setSaved((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id])),
@@ -155,6 +176,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       setOnboarded(false)
       setExcludedCreators([])
       setActivePlanId(null)
+      setLivePlans([])
       setSaved([])
       setSession(null)
       setHistory([])

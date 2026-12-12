@@ -4,7 +4,6 @@ import {
   PLATFORM_LABEL,
   formatAmount,
   formatCount,
-  getPlan,
   minutesLabel,
   parseTarget,
   planKitLabel,
@@ -23,9 +22,9 @@ import {
 
 export default function PlanDetail() {
   const { id } = useParams()
-  const plan = getPlan(id)
   const nav = useNavigate()
-  const { saved, toggleSaved, setSession } = useStore()
+  const { saved, toggleSaved, setSession, getPlanById } = useStore()
+  const plan = getPlanById(id)
   const [copied, setCopied] = useState(false)
 
   if (!plan) {

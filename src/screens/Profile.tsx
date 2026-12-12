@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom'
-import { FOCUS_LABEL, WHERE_LABEL, getPlan } from '../data'
+import { FOCUS_LABEL, WHERE_LABEL } from '../data'
 import { useStore } from '../store'
 import { FallbackImg, GroupedList, SafeArea, TabBar } from '../ui'
 
@@ -15,7 +15,7 @@ function formatShortDate(iso: string): string {
 }
 
 export default function Profile() {
-  const { answers, history, saved } = useStore()
+  const { answers, history, saved, getPlanById } = useStore()
   const nav = useNavigate()
 
   const totalMinutes = Math.round(history.reduce((sum, h) => sum + h.elapsedMs, 0) / 60_000)
@@ -88,7 +88,7 @@ export default function Profile() {
           ) : (
             <div className="mt-2.5 space-y-2.5">
               {history.map((item) => {
-                const plan = getPlan(item.planId)
+                const plan = getPlanById(item.planId)
                 if (!plan) return null
                 return (
                   <button

@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom'
-import { PLANS, equipmentAllowed, formatCount, getPlan, planSummaryLine } from '../data'
+import { PLANS, equipmentAllowed, formatCount, planSummaryLine } from '../data'
 import { useStore } from '../store'
 import { FallbackImg, LimeCheck, SafeArea, TabBar } from '../ui'
 
@@ -11,10 +11,10 @@ function formatDuration(ms: number): string {
 }
 
 export default function TodayDone() {
-  const { answers, excludedCreators, lastDone, todayPlan, matchResult } = useStore()
+  const { answers, excludedCreators, lastDone, todayPlan, matchResult, getPlanById } = useStore()
   const nav = useNavigate()
 
-  const completedPlan = (lastDone && getPlan(lastDone.planId)) || todayPlan
+  const completedPlan = (lastDone && getPlanById(lastDone.planId)) || todayPlan
   const morePlans = matchResult.plans
     .filter((p) => p.id !== completedPlan.id)
     .concat(

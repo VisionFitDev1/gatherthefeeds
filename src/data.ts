@@ -57,6 +57,7 @@ export interface Plan {
   estMinutes: number
   minutesFromCreator?: boolean
   doneFrameUrl?: string
+  liveSource?: 'oriane'
 }
 
 export type Target =

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { creatorProfileUrl, formatCount, getPlan } from '../data'
+import { creatorProfileUrl, formatCount } from '../data'
 import { useStore } from '../store'
 import {
   FallbackImg,
@@ -20,9 +20,9 @@ function formatDuration(ms: number): string {
 
 export default function Done() {
   const { id } = useParams()
-  const plan = getPlan(id)
   const nav = useNavigate()
-  const { lastDone } = useStore()
+  const { lastDone, getPlanById } = useStore()
+  const plan = getPlanById(id)
   const [shareOpen, setShareOpen] = useState(false)
   const [tagCreator, setTagCreator] = useState(true)
   const [copiedMsg, setCopiedMsg] = useState<string | null>(null)

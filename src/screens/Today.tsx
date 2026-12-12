@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
   FOCUS_LABEL,
@@ -10,6 +10,7 @@ import {
   planSummaryLine,
   type Plan,
 } from '../data'
+import { searchOrianeWorkouts } from '../oriane'
 import { useStore } from '../store'
 import {
   FallbackImg,
@@ -20,10 +21,59 @@ import {
   TabBar,
 } from '../ui'
 
+const QUICK_ORIANE_QUERIES = ['Glutes', 'Kettlebell', 'Upper body', 'Core']
+
 export default function Today() {
-  const { answers, excludedCreators, matchResult, todayPlan, setActivePlanId, setSession, todayDone } = useStore()
+  const {
+    answers,
+    excludedCreators,
+    matchResult,
+    todayPlan,
+    setActivePlanId,
+    addLivePlans,
+    setSession,
+    todayDone,
+  } = useStore()
   const nav = useNavigate()
   const [swapOpen, setSwapOpen] = useState(false)
+  const [orianeQuery, setOrianeQuery] = useState('')
+  const [orianeLoading, setOrianeLoading] = useState(false)
+  const [orianeError, setOrianeError] = useState<string | null>(null)
+  const [orianeResults, setOrianeResults] = useState<Plan[]>([])
+  const [orianeSummary, setOrianeSummary] = useState<string | null>(null)
+
+  const runOrianeSearch = async (queryOverride?: string) => {
+    const q = (queryOverride ?? orianeQuery).trim()
+    if (queryOverride !== undefined) setOrianeQuery(queryOverride)
+    setOrianeLoading(true)
+    setOrianeError(null)
+    try {
+      const res = await searchOrianeWorkouts({
+        query: q || undefined,
+        focus: answers.focus,
+        where: answers.where,
+        limit: 12,
+      })
+      setOrianeResults(res.plans)
+      if (res.plans.length > 0) {
+        addLivePlans(res.plans)
+        setOrianeSummary(`Found ${res.plans.length} playable workout${res.plans.length === 1 ? '' : 's'} from ${formatCount(res.totalMatches)} Oriane videos`)
+      } else {
+        setOrianeSummary(null)
+        setOrianeError(`No structured exercise lists found for "${res.query}". Try another term like "dumbbell" or "glutes".`)
+      }
+    } catch (err) {
+      setOrianeSummary(null)
+      setOrianeError(err instanceof Error ? err.message : 'Live Oriane search failed')
+    } finally {
+      setOrianeLoading(false)
+    }
+  }
+
+  const handleOrianeSubmit = (e: FormEvent) => {
+    e.preventDefault()
+    void runOrianeSearch()
+  }
 
   const matches = matchResult.plans
   const others = matches.filter((p) => p.id !== todayPlan.id)
@@ -43,6 +93,9 @@ export default function Today() {
   }
 
   const whyText = (() => {
+    if (todayPlan.liveSource === 'oriane') {
+      return `Found live on Oriane — @${todayPlan.creatorHandle}'s post parsed into a guided workout.`
+    }
     const focus = FOCUS_LABEL[answers.focus]
     const kit = WHERE_SHORT_KIT[answers.where].toLowerCase()
     if (matchResult.relaxed === 'time') {
@@ -183,9 +236,9 @@ export default function Today() {
             <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-white/25" />
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="t-title-3">Swap today&apos;s workout</h2>
+                <h2 className="t-title-3">Swap or search live</h2>
                 <p className="t-footnote mt-0.5 text-[var(--label-secondary)]">
-                  {others.length > 0 ? `${others.length} other match${others.length === 1 ? '' : 'es'}` : 'Other creator plans'}
+                  Search Oriane live or pick a curated match
                 </p>
               </div>
               <GlassIconButton label="Close" onClick={() => setSwapOpen(false)}>
@@ -193,7 +246,78 @@ export default function Today() {
               </GlassIconButton>
             </div>
 
-            <div className="no-scrollbar mt-4 max-h-[340px] space-y-2.5 overflow-y-auto pr-0.5">
+            <form onSubmit={handleOrianeSubmit} className="mt-3.5 flex items-center gap-2">
+              <input
+                type="text"
+                value={orianeQuery}
+                onChange={(e) => setOrianeQuery(e.target.value)}
+                placeholder="Search Oriane (e.g. glutes, kettlebell)..."
+                aria-label="Search Oriane live"
+                className="t-subhead h-11 min-w-0 flex-1 rounded-full bg-[var(--bg-tertiary)] px-4 text-white placeholder:text-[var(--label-tertiary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
+              />
+              <button
+                type="submit"
+                disabled={orianeLoading}
+                className="t-subhead h-11 shrink-0 rounded-full bg-[var(--accent)] px-4 font-semibold text-[var(--on-accent)] transition active:scale-95 disabled:opacity-50"
+              >
+                {orianeLoading ? '...' : 'Find'}
+              </button>
+            </form>
+
+            <div className="no-scrollbar mt-2.5 flex items-center gap-1.5 overflow-x-auto pb-0.5">
+              {QUICK_ORIANE_QUERIES.map((chip) => (
+                <button
+                  key={chip}
+                  type="button"
+                  disabled={orianeLoading}
+                  onClick={() => void runOrianeSearch(chip)}
+                  className="t-caption shrink-0 rounded-full bg-white/10 px-3 py-1 text-white/85 transition hover:bg-white/15 active:scale-95 disabled:opacity-50"
+                >
+                  {chip}
+                </button>
+              ))}
+            </div>
+
+            {orianeSummary && (
+              <p className="t-caption mt-2 text-[var(--accent)]">{orianeSummary}</p>
+            )}
+            {orianeError && (
+              <p className="t-caption mt-2 text-red-400">{orianeError}</p>
+            )}
+
+            <div className="no-scrollbar mt-3 max-h-[300px] space-y-2.5 overflow-y-auto pr-0.5">
+              {orianeResults.map((p) => (
+                <button
+                  key={`live-${p.id}`}
+                  type="button"
+                  onClick={() => {
+                    addLivePlans([p])
+                    setActivePlanId(p.id)
+                    setSwapOpen(false)
+                  }}
+                  className="flex w-full items-center gap-3 rounded-[20px] bg-[var(--bg-tertiary)]/90 p-2.5 text-left ring-1 ring-[var(--accent)]/35 transition hover:bg-[var(--bg-tertiary)] active:scale-[0.99]"
+                >
+                  <div className="h-[68px] w-[54px] shrink-0 overflow-hidden rounded-xl bg-[var(--bg-primary)]">
+                    <FallbackImg src={p.thumb} initial={p.creatorHandle} className="h-full w-full" />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-1.5">
+                      <span className="rounded bg-[var(--accent)] px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[var(--on-accent)]">
+                        Live
+                      </span>
+                      <span className="t-subhead truncate font-semibold text-white">{p.title}</span>
+                    </div>
+                    <div className="t-caption mt-0.5 truncate text-[var(--label-secondary)]">
+                      @{p.creatorHandle} · {PLATFORM_LABEL[p.platform]} · {formatCount(p.views)} views
+                    </div>
+                    <div className="t-caption mt-0.5 truncate text-[var(--label-tertiary)]">
+                      {planSummaryLine(p)}
+                    </div>
+                  </div>
+                  <span className="t-footnote shrink-0 pr-1 font-semibold text-[var(--accent)]">Pick</span>
+                </button>
+              ))}
+
               {swapChoices.map((p) => (
                 <button
                   key={p.id}

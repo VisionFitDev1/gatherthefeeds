@@ -3,7 +3,6 @@ import { useNavigate, useParams } from 'react-router-dom'
 import {
   formatAmount,
   frameForMove,
-  getPlan,
   parseTarget,
   playerKindForMove,
   type Move,
@@ -151,9 +150,9 @@ function durationForPhase(plan: Plan | undefined, phase: WorkoutPhase, moveIndex
 
 export default function Workout() {
   const { id } = useParams()
-  const plan = getPlan(id)
   const nav = useNavigate()
-  const { answers, session: storedSession, setSession: setStoredSession, recordCompletion } = useStore()
+  const { answers, session: storedSession, setSession: setStoredSession, recordCompletion, getPlanById } = useStore()
+  const plan = getPlanById(id)
 
   const [session, setLocalSession] = useState<WorkoutSession | null>(() => {
     if (!plan) return null

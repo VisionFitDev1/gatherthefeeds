@@ -1,83 +1,172 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
-import { PLANS, matches, type Kit } from './data'
+import {
+  DEFAULT_ANSWERS,
+  PLANS,
+  creatorsForOnboarding,
+  matchPlans,
+  type Answers,
+  type MatchResult,
+  type Plan,
+} from './data'
 
-interface Prefs {
-  kit: Kit[]
-  minutes: number
+export type WorkoutPhase = 'getReady' | 'move' | 'rest' | 'roundComplete' | 'paused' | 'done'
+
+export interface SetLogEntry {
+  moveIndex: number
+  round: number
+  side?: 'L' | 'R'
+  reps?: number
+  weightKg?: number
+  seconds?: number
+}
+
+export interface WorkoutSession {
+  planId: string
+  phase: WorkoutPhase
+  previousPhase?: Exclude<WorkoutPhase, 'paused'>
+  round: number
+  moveIndex: number
+  side?: 'L' | 'R'
+  startedAt: number
+  elapsedMs: number
+  lastWeightKg: number
+  log: SetLogEntry[]
+}
+
+export interface CompletedSession {
+  id: string
+  planId: string
+  completedAt: string
+  elapsedMs: number
+  totalReps: number
+  roundsCompleted: number
+  log: SetLogEntry[]
 }
 
 interface Store {
-  prefs: Prefs
-  setPrefs: (p: Prefs) => void
+  answers: Answers
+  setAnswers: (next: Answers | ((prev: Answers) => Answers)) => void
   onboarded: boolean
   setOnboarded: (v: boolean) => void
+  excludedCreators: string[]
+  toggleCreator: (handle: string) => void
+  resetExcludedCreators: () => void
+  matchResult: MatchResult
+  todayPlan: Plan
+  activePlanId: string | null
+  setActivePlanId: (id: string | null) => void
   saved: string[]
   toggleSaved: (id: string) => void
-  feed: typeof PLANS
-  lastDone: { id: string; seconds: number } | null
-  setLastDone: (v: { id: string; seconds: number } | null) => void
-  completed: string[]
-  markCompleted: (id: string) => void
-  reset: () => void
+  session: WorkoutSession | null
+  setSession: (next: WorkoutSession | null | ((prev: WorkoutSession | null) => WorkoutSession | null)) => void
+  history: CompletedSession[]
+  recordCompletion: (entry: CompletedSession) => void
+  lastDone: CompletedSession | null
+  setLastDone: (entry: CompletedSession | null) => void
+  todayDone: boolean
+  resetDemo: () => void
 }
 
 const Ctx = createContext<Store | null>(null)
 
 function useStored<T>(key: string, initial: T) {
-  const [v, setV] = useState<T>(() => {
+  const [value, setValue] = useState<T>(() => {
     try {
-      const s = localStorage.getItem(key)
-      return s ? (JSON.parse(s) as T) : initial
+      const raw = localStorage.getItem(key)
+      return raw ? (JSON.parse(raw) as T) : initial
     } catch {
       return initial
     }
   })
+
   useEffect(() => {
     try {
-      localStorage.setItem(key, JSON.stringify(v))
+      localStorage.setItem(key, JSON.stringify(value))
     } catch {
-      // storage unavailable; keep in-memory state
+      // ignore storage quota / privacy mode errors
     }
-  }, [key, v])
-  return [v, setV] as const
+  }, [key, value])
+
+  return [value, setValue] as const
 }
 
-const DEFAULT_PREFS: Prefs = { kit: ['Dumbbells'], minutes: 15 }
-
 export function StoreProvider({ children }: { children: ReactNode }) {
-  const [prefs, setPrefs] = useStored<Prefs>('ff.prefs', DEFAULT_PREFS)
-  const [onboarded, setOnboarded] = useStored('ff.onboarded', false)
-  const [saved, setSaved] = useStored<string[]>('ff.saved', [])
-  const [completed, setCompleted] = useStored<string[]>('ff.completed', [])
-  const [lastDone, setLastDone] = useState<{ id: string; seconds: number } | null>(null)
+  const [answers, setAnswers] = useStored<Answers>('ff.v9.answers', DEFAULT_ANSWERS)
+  const [onboarded, setOnboarded] = useStored<boolean>('ff.v9.onboarded', false)
+  const [excludedCreators, setExcludedCreators] = useStored<string[]>('ff.v9.excludedCreators', [])
+  const [activePlanId, setActivePlanId] = useStored<string | null>('ff.v9.activePlanId', null)
+  const [saved, setSaved] = useStored<string[]>('ff.v9.saved', [])
+  const [session, setSession] = useStored<WorkoutSession | null>('ff.v9.session', null)
+  const [history, setHistory] = useStored<CompletedSession[]>('ff.v9.history', [])
+  const [lastDone, setLastDone] = useStored<CompletedSession | null>('ff.v9.lastDone', null)
+  const [todayDone, setTodayDone] = useStored<boolean>('ff.v9.todayDone', false)
 
-  const feed = useMemo(() => PLANS.filter((p) => matches(p, prefs.kit, prefs.minutes)), [prefs])
+  const matchResult = useMemo(() => {
+    const base = matchPlans(answers, PLANS)
+    if (excludedCreators.length === 0) return base
+    const filtered = base.plans.filter((p) => !excludedCreators.includes(p.creatorHandle))
+    if (filtered.length > 0) return { ...base, plans: filtered }
+    return base
+  }, [answers, excludedCreators])
+
+  const todayPlan = useMemo(() => {
+    if (activePlanId) {
+      const found = matchResult.plans.find((p) => p.id === activePlanId) ?? PLANS.find((p) => p.id === activePlanId)
+      if (found) return found
+    }
+    return matchResult.plans[0] ?? PLANS[0]
+  }, [activePlanId, matchResult.plans])
 
   const value: Store = {
-    prefs,
-    setPrefs,
+    answers,
+    setAnswers,
     onboarded,
     setOnboarded,
+    excludedCreators,
+    toggleCreator: (handle) =>
+      setExcludedCreators((prev) =>
+        prev.includes(handle) ? prev.filter((h) => h !== handle) : [...prev, handle],
+      ),
+    resetExcludedCreators: () => setExcludedCreators([]),
+    matchResult,
+    todayPlan,
+    activePlanId,
+    setActivePlanId,
     saved,
-    toggleSaved: (id) => setSaved((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id])),
-    feed,
+    toggleSaved: (id) =>
+      setSaved((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id])),
+    session,
+    setSession,
+    history,
+    recordCompletion: (entry) => {
+      setHistory((prev) => [entry, ...prev])
+      setLastDone(entry)
+      setTodayDone(true)
+      setSession(null)
+    },
     lastDone,
     setLastDone,
-    completed,
-    markCompleted: (id) => setCompleted((c) => (c.includes(id) ? c : [...c, id])),
-    reset: () => {
-      setPrefs(DEFAULT_PREFS)
+    todayDone,
+    resetDemo: () => {
+      setAnswers(DEFAULT_ANSWERS)
       setOnboarded(false)
+      setExcludedCreators([])
+      setActivePlanId(null)
       setSaved([])
-      setCompleted([])
+      setSession(null)
+      setHistory([])
       setLastDone(null)
+      setTodayDone(false)
     },
   }
+
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>
 }
 
 export function useStore() {
-  const s = useContext(Ctx)
-  if (!s) throw new Error('useStore outside provider')
-  return s
+  const ctx = useContext(Ctx)
+  if (!ctx) throw new Error('useStore must be used inside StoreProvider')
+  return ctx
 }
+
+export { creatorsForOnboarding }

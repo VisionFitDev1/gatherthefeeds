@@ -1,0 +1,582 @@
+{
+ "source": {
+  "query": "Oriane search_contents: workout hashtags AND caption mentions reps/rounds/sets, video, 200K+ views",
+  "matched": 600
+ },
+ "plans": [
+  {
+   "id": "cnt_50a48d6ddbbadd031dcaf0342e69",
+   "platform": "tiktok",
+   "creatorHandle": "marielaxfit",
+   "creatorName": "Mariela Tijerina",
+   "views": 25300000,
+   "likes": 924700,
+   "publishedAt": "2026-05-15T21:40:52.000Z",
+   "videoSec": 30,
+   "url": "https://www.tiktok.com/@marielaxfit/video/7640236723691375903",
+   "caption": "Full Body Dumbbell Workout  Highly requested 🤍 so here’s a dumbbell version of the full body plate workout I posted recently that you guys tried and loved. Simple, effective, and it burns 🔥 We’re using 15 lb dumbbells, but choose a weight that challenges you while still letting you keep good form. Workout: • Alternating Single-Arm DB Squat x10 • Double DB Ground-to-Overhead x10 • Halo Squat x10 • Alternating Knee Drive Squat x10 Complete 3 rounds 🔥 Save it & give it a try 💪🏼 #nogymnoproblem #homeworkout #fullbodyworkout #workoutathome #dumbbellworkout ",
+   "thumb": "assets/0_thumb.webp",
+   "avatar": "assets/0_avatar.webp",
+   "title": "Full Body Dumbbell Workout",
+   "kind": "reps",
+   "rounds": 3,
+   "equipment": [
+    "Dumbbells"
+   ],
+   "moves": [
+    {
+     "name": "Alternating Single-Arm DB Squat",
+     "amount": "x10",
+     "frameUrl": "https://social-catalog-static.oriane.xyz/oriane-frames/tiktok/7640236723691375903/4_6.87.e5dbf0ad319fb5aa71c11bf5298b66b9.3928468_3955963.webp",
+     "frameTimestampSec": 6.87
+    },
+    {
+     "name": "Double DB Ground-to-Overhead",
+     "amount": "x10",
+     "frameUrl": "https://social-catalog-static.oriane.xyz/oriane-frames/tiktok/7640236723691375903/5_11.10.e5dbf0ad319fb5aa71c11bf5298b66b9.3955964_3978485.webp",
+     "frameTimestampSec": 11.1
+    },
+    {
+     "name": "Halo Squat",
+     "amount": "x10",
+     "frameUrl": "https://social-catalog-static.oriane.xyz/oriane-frames/tiktok/7640236723691375903/6_15.63.e5dbf0ad319fb5aa71c11bf5298b66b9.3978486_4001895.webp",
+     "frameTimestampSec": 15.63
+    },
+    {
+     "name": "Alternating Knee Drive Squat",
+     "amount": "x10",
+     "frameUrl": "https://social-catalog-static.oriane.xyz/oriane-frames/tiktok/7640236723691375903/7_19.60.e5dbf0ad319fb5aa71c11bf5298b66b9.4001896_4027787.webp",
+     "frameTimestampSec": 19.6
+    }
+   ],
+   "captionQuote": "We’re using 15 lb dumbbells, but choose a weight that challenges you while still letting you keep good form.",
+   "estMinutes": 11,
+   "minutesFromCreator": false,
+   "goals": [
+    "strength"
+   ],
+   "creatorFollowers": {
+    "tiktok": 473197,
+    "instagram": 529050
+   },
+   "creatorFollowersTotal": 1002247,
+   "avatarUrl": "https://social-catalog-static.oriane.xyz/oriane-handles/tiktok/marielaxfit/pfp.webp",
+   "doneFrameUrl": "https://social-catalog-static.oriane.xyz/oriane-frames/tiktok/7640236723691375903/8_25.70.e5dbf0ad319fb5aa71c11bf5298b66b9.4027788_4051675.webp"
+  },
+  {
+   "id": "cnt_c488ef528edb7ef82959c793369d",
+   "platform": "instagram",
+   "creatorHandle": "coralie_vdb_",
+   "creatorName": "Coralie Van den Bossche",
+   "views": 3140306,
+   "likes": 144521,
+   "publishedAt": "2026-05-11T15:34:07.000Z",
+   "videoSec": 132.3,
+   "url": "https://www.instagram.com/reel/DYNBi0Ets2v/",
+   "caption": "3 min toned back \n\nbackless jumpsuit @womensbest dc : coralie\n\nBodyweight workout | Beginner friendly\nSave → share with your gymbro → execute\n\nno equipment = no excuses !!!\n\n5 EXOS | 20 SEC EACH EXERCISE | 10 SEC\nREST\n\n• db row (neutral) - 20 sec\n• db row (supinated) - 20 sec\n• rear delt fly - 20 sec\n• single arm db row - 20 sec\n• superman - 20 sec\n\nbonus: you can 3 ROUNDS if you want 🔁\n\n#workoutchallenge #backworkout #homeworkout",
+   "thumb": "assets/1_thumb.webp",
+   "avatar": "assets/1_avatar.webp",
+   "title": "3 min toned back",
+   "kind": "timed",
+   "rounds": 1,
+   "equipment": [
+    "Dumbbells"
+   ],
+   "moves": [
+    {
+     "name": "DB Row (neutral)",
+     "amount": "20 sec"
+    },
+    {
+     "name": "DB Row (supinated)",
+     "amount": "20 sec"
+    },
+    {
+     "name": "Rear Delt Fly",
+     "amount": "20 sec"
+    },
+    {
+     "name": "Single-Arm DB Row",
+     "amount": "20 sec"
+    },
+    {
+     "name": "Superman",
+     "amount": "20 sec"
+    }
+   ],
+   "captionQuote": "5 EXOS | 20 SEC EACH EXERCISE | 10 SEC REST. Bonus: you can 3 ROUNDS if you want",
+   "estMinutes": 3,
+   "minutesFromCreator": true,
+   "goals": [
+    "strength"
+   ],
+   "alsoOn": {
+    "id": "cnt_66e30aa27579165e450310958b7a",
+    "platform": "tiktok",
+    "creatorHandle": "coralie_vdb",
+    "creatorName": "Coralie",
+    "views": 2400000,
+    "likes": 121900,
+    "publishedAt": "2026-05-12T09:00:45.000Z",
+    "videoSec": 132,
+    "url": "https://www.tiktok.com/@coralie_vdb/video/7638927644079263009",
+    "caption": "3 min toned back backless jumpsuit @Women‘s Best dc : coralie Bodyweight workout |Beginner friendly Save → share with your gymbro → execute 🤝 no equipment = no excuses !!! 5 EXOS | 20 SEC EACH EXERCISE | 10 SEC REST • db row (neutral) - 20 sec • db row (supinated) - 20 sec • rear delt fly - 20 sec • single arm db row - 20 sec • superman - 20 sec bonus: you can 3 ROUNDS if you want #workoutchallenge #backworkout #homeworkout",
+    "thumb": "assets/1b_thumb.webp",
+    "avatar": "assets/1b_avatar.webp"
+   },
+   "creatorFollowers": {
+    "instagram": 1365011
+   },
+   "creatorFollowersTotal": 1365011,
+   "avatarUrl": "https://social-catalog-static.oriane.xyz/oriane-handles/instagram/coralie_vdb_/pfp.webp"
+  },
+  {
+   "id": "cnt_cb059303eaf3f4bfb0cf5c8a0414",
+   "platform": "instagram",
+   "creatorHandle": "desschnell",
+   "creatorName": "Des Schnell",
+   "views": 9472051,
+   "likes": 453224,
+   "publishedAt": "2025-02-14T01:59:25.000Z",
+   "videoSec": 59.58,
+   "url": "https://www.instagram.com/reel/DGCR9UXve3S/",
+   "caption": "The ONLY Full Body Workout You Need 🔥💪\n\nI lost 65 lbs and built my strongest body yet—this workout helped me get there! 👏💯\n\n3 sets of 10 (grab your dumbbells & let’s go!):\n✅ Squat to Press\n✅ Hammer Curl to Lunge\n✅ RDL to Front Raise\n✅ Bicep Curl to Lateral Raise\n✅ Dumbbell Swing\n\nFull body, full burn, and no excuses. Who’s trying this one?! Drop a 🔥 if you’re in! #FullBodyWorkout #WeightLossJourney #DumbbellWorkout #StrongNotSkinny",
+   "thumb": "assets/2_thumb.webp",
+   "avatar": "assets/2_avatar.webp",
+   "title": "The Only Full Body Workout You Need",
+   "kind": "reps",
+   "rounds": 3,
+   "equipment": [
+    "Dumbbells"
+   ],
+   "moves": [
+    {
+     "name": "Squat to Press",
+     "amount": "x10"
+    },
+    {
+     "name": "Hammer Curl to Lunge",
+     "amount": "x10"
+    },
+    {
+     "name": "RDL to Front Raise",
+     "amount": "x10"
+    },
+    {
+     "name": "Bicep Curl to Lateral Raise",
+     "amount": "x10"
+    },
+    {
+     "name": "Dumbbell Swing",
+     "amount": "x10"
+    }
+   ],
+   "captionQuote": "3 sets of 10 (grab your dumbbells & let’s go!)",
+   "estMinutes": 13,
+   "minutesFromCreator": false,
+   "goals": [
+    "strength"
+   ],
+   "creatorFollowers": {
+    "tiktok": 541519,
+    "instagram": 353668
+   },
+   "creatorFollowersTotal": 895187,
+   "avatarUrl": "https://social-catalog-static.oriane.xyz/oriane-handles/instagram/desschnell/pfp.webp"
+  },
+  {
+   "id": "cnt_a55b66b3c509735e50022cbac8f5",
+   "platform": "tiktok",
+   "creatorHandle": "deee_lab",
+   "creatorName": "deee_lab",
+   "views": 4300000,
+   "likes": 153000,
+   "publishedAt": "2026-02-19T13:48:18.000Z",
+   "videoSec": 32,
+   "url": "https://www.tiktok.com/@deee_lab/video/7608572755931401480",
+   "caption": "🔑 15 MINUTE DUMBBELL WORKOUT ⏱️ 3 rounds | 30 sec work | 30 sec rest 1️⃣ RDL to Lateral Raise 2️⃣ DB Hammer Curl 3️⃣ Overhead Triceps Extension 4️⃣ Squat to Overhead Press 5️⃣ Kneeling Front Raise 6️⃣ DB Chest Fly 🤝 Save for later | Share with friends    #dumbbellworkout #homeworkout #fitness ",
+   "thumb": "assets/3_thumb.webp",
+   "avatar": null,
+   "title": "15 Minute Dumbbell Workout",
+   "kind": "timed",
+   "rounds": 3,
+   "equipment": [
+    "Dumbbells"
+   ],
+   "moves": [
+    {
+     "name": "RDL to Lateral Raise",
+     "amount": "30 sec"
+    },
+    {
+     "name": "DB Hammer Curl",
+     "amount": "30 sec"
+    },
+    {
+     "name": "Overhead Triceps Extension",
+     "amount": "30 sec"
+    },
+    {
+     "name": "Squat to Overhead Press",
+     "amount": "30 sec"
+    },
+    {
+     "name": "Kneeling Front Raise",
+     "amount": "30 sec"
+    },
+    {
+     "name": "DB Chest Fly",
+     "amount": "30 sec"
+    }
+   ],
+   "captionQuote": "3 rounds | 30 sec work | 30 sec rest",
+   "estMinutes": 15,
+   "minutesFromCreator": true,
+   "goals": [
+    "strength"
+   ],
+   "creatorFollowers": {
+    "tiktok": 482062
+   },
+   "creatorFollowersTotal": 482062,
+   "avatarUrl": "https://social-catalog-static.oriane.xyz/oriane-handles/tiktok/deee_lab/pfp.webp"
+  },
+  {
+   "id": "cnt_b01e21e2c1f14ea92cf7c1d068dd",
+   "platform": "youtube",
+   "creatorHandle": "jongkeun_gil",
+   "creatorName": "FitBurst",
+   "views": 333369,
+   "likes": 5512,
+   "publishedAt": "2026-09-20T12:00:15.000Z",
+   "videoSec": 59,
+   "url": "https://www.youtube.com/shorts/iz8LpQF6mnM",
+   "caption": "1. Neutral-Grip Dumbbell Press\n- Inner chest\n\n2. Flat Dumbbell Press\n- Chest overall\n\n3. Reverse-Grip Dumbbell Press\n- Upper chest\n\n4. Flat Dumbbell Fly\n- Chest overall\n\n5. Flat Smith Machine Bench Press\n- Chest overall\n\n6. Dumbbell Pullover\n- Lower chest\n\n📌 10-15 reps × 3-4 sets | Rest 45-60 sec\n\nControl every rep and squeeze your chest.\n\n#chestworkout #dumbbellworkout #chestday #benchpress #fitnessmotivation",
+   "thumb": "assets/4_thumb.webp",
+   "avatar": "assets/4_avatar.webp",
+   "title": "6 Dumbbell Chest Moves",
+   "kind": "reps",
+   "rounds": 3,
+   "equipment": [
+    "Dumbbells",
+    "Bench"
+   ],
+   "moves": [
+    {
+     "name": "Neutral-Grip Dumbbell Press",
+     "amount": "10–15"
+    },
+    {
+     "name": "Flat Dumbbell Press",
+     "amount": "10–15"
+    },
+    {
+     "name": "Reverse-Grip Dumbbell Press",
+     "amount": "10–15"
+    },
+    {
+     "name": "Flat Dumbbell Fly",
+     "amount": "10–15"
+    },
+    {
+     "name": "Flat Smith Machine Bench Press",
+     "amount": "10–15"
+    },
+    {
+     "name": "Dumbbell Pullover",
+     "amount": "10–15"
+    }
+   ],
+   "captionQuote": "10-15 reps × 3-4 sets | Rest 45-60 sec",
+   "estMinutes": 16,
+   "minutesFromCreator": false,
+   "goals": [
+    "strength"
+   ],
+   "avatarUrl": "https://social-catalog-static.oriane.xyz/oriane-handles/youtube/jongkeun_gil/pfp.webp"
+  },
+  {
+   "id": "cnt_cafdeb2d766e6d776db651aed4a7",
+   "platform": "instagram",
+   "creatorHandle": "lesi.fit",
+   "creatorName": "Lesi | Women’s Fitness Coach",
+   "views": 2281590,
+   "likes": 50167,
+   "publishedAt": "2026-07-30T16:55:45.000Z",
+   "videoSec": 13.565,
+   "url": "https://www.instagram.com/reel/DbbKjdKNmPP/",
+   "caption": "Build sculpted shoulders & arms with just TWO dumbbells\n\nHere’s your workout ⤵️\n\n✔️ Overhead Raises x12\n✔️ Upright Row x15\n✔️ Shoulder Press x12\n✔️ French Press x15\n🔁 Repeat 4x\n\nTrust me… your shoulders will be on fire 😮‍💨\n\nFind complete home workout programs inside @elvt.app 📲\n\n#workouttips #homeworkout #gymworkout #fitnesstips #homefitness",
+   "thumb": "assets/5_thumb.webp",
+   "avatar": "assets/5_avatar.webp",
+   "title": "Sculpted Shoulders & Arms",
+   "kind": "reps",
+   "rounds": 4,
+   "equipment": [
+    "Dumbbells"
+   ],
+   "moves": [
+    {
+     "name": "Overhead Raises",
+     "amount": "x12"
+    },
+    {
+     "name": "Upright Row",
+     "amount": "x15"
+    },
+    {
+     "name": "Shoulder Press",
+     "amount": "x12"
+    },
+    {
+     "name": "French Press",
+     "amount": "x15"
+    }
+   ],
+   "captionQuote": "Build sculpted shoulders & arms with just TWO dumbbells",
+   "estMinutes": 15,
+   "minutesFromCreator": false,
+   "goals": [
+    "strength"
+   ],
+   "creatorFollowers": {
+    "instagram": 2940508,
+    "tiktok": 1495657
+   },
+   "creatorFollowersTotal": 4436165,
+   "avatarUrl": "https://social-catalog-static.oriane.xyz/oriane-handles/instagram/lesi.fit/pfp.webp"
+  },
+  {
+   "id": "cnt_fbbe823b804ffcc99057b33b4582",
+   "platform": "instagram",
+   "creatorHandle": "zumba.m.zin",
+   "creatorName": "Marwa Mohamed",
+   "views": 2247669,
+   "likes": 38477,
+   "publishedAt": "2026-07-26T15:13:20.000Z",
+   "videoSec": 12.675,
+   "url": "https://www.instagram.com/reel/DbQrvujo0Gl/",
+   "caption": "🔥STAY LOW🔥\nAnd feel the BURN\n\nThis 4-exercise bodyweight workout challenges your quads, glutes, balance, and stability while keeping your muscles under tension for an extra challenge 💥💥💥💥\nPerfect for home workouts or adding to your leg day routine.\n\n3 sets | 15 reps (Each side)\n1. Back Lunge → Knee Drive\n2. Curtsy Lunge → Side Lunge\n3. Front Lunge → Back Lunge\n4. Back Lunge + Forward Toe Tap\n\n💾 Save this workout for later.\n❤️ Share it with someone who loves leg day.\n➕ Follow me for more home workouts every week.\n\n#LegDay #LowerBodyWorkout #HomeWorkout #FitnessMotivation #Workout",
+   "thumb": "assets/6_thumb.webp",
+   "avatar": "assets/6_avatar.webp",
+   "title": "Stay Low Leg Burner",
+   "kind": "reps",
+   "rounds": 3,
+   "equipment": [
+    "None"
+   ],
+   "moves": [
+    {
+     "name": "Back Lunge → Knee Drive",
+     "amount": "15 / side"
+    },
+    {
+     "name": "Curtsy Lunge → Side Lunge",
+     "amount": "15 / side"
+    },
+    {
+     "name": "Front Lunge → Back Lunge",
+     "amount": "15 / side"
+    },
+    {
+     "name": "Back Lunge + Forward Toe Tap",
+     "amount": "15 / side"
+    }
+   ],
+   "captionQuote": "3 sets | 15 reps (Each side)",
+   "estMinutes": 11,
+   "minutesFromCreator": false,
+   "goals": [
+    "strength",
+    "fat"
+   ],
+   "avatarUrl": "https://social-catalog-static.oriane.xyz/oriane-handles/instagram/zumba.m.zin/pfp.webp"
+  },
+  {
+   "id": "cnt_015c069b667f5191f3f96bd1c45d",
+   "platform": "tiktok",
+   "creatorHandle": "thulani_chipanga",
+   "creatorName": "thulani_chipanga",
+   "views": 2600000,
+   "likes": 170100,
+   "publishedAt": "2026-08-31T16:20:48.000Z",
+   "videoSec": 26,
+   "url": "https://www.tiktok.com/@thulani_chipanga/video/7680231476549471495",
+   "caption": "Save this one for your legday session POV: You're short on time but still want an effective Legwork? This is your go-to workout Quick, efficient, and guaranteed to get everything working. Squat Raises x10 Elevated Reverse lunges to squat x10 Goblet squats x10 RDLs to squat x10 #legday #legworkout #gymmotivation #gym #fyp ",
+   "thumb": "assets/7_thumb.webp",
+   "avatar": "assets/7_avatar.webp",
+   "title": "Quick Leg Day",
+   "kind": "reps",
+   "rounds": 3,
+   "equipment": [
+    "Dumbbells"
+   ],
+   "moves": [
+    {
+     "name": "Squat Raises",
+     "amount": "x10"
+    },
+    {
+     "name": "Elevated Reverse Lunge to Squat",
+     "amount": "x10"
+    },
+    {
+     "name": "Goblet Squats",
+     "amount": "x10"
+    },
+    {
+     "name": "RDLs to Squat",
+     "amount": "x10"
+    }
+   ],
+   "captionQuote": "You're short on time but still want an effective Legwork? This is your go-to workout",
+   "estMinutes": 11,
+   "minutesFromCreator": false,
+   "goals": [
+    "strength"
+   ],
+   "creatorFollowers": {
+    "instagram": 1251054,
+    "tiktok": 591035
+   },
+   "creatorFollowersTotal": 1842089,
+   "avatarUrl": "https://social-catalog-static.oriane.xyz/oriane-handles/tiktok/thulani_chipanga/pfp.webp"
+  },
+  {
+   "id": "cnt_b18762715a33b673768310253963",
+   "platform": "tiktok",
+   "creatorHandle": "marielaxfit",
+   "creatorName": "Mariela Tijerina",
+   "views": 2300000,
+   "likes": 125100,
+   "publishedAt": "2026-05-20T12:58:28.000Z",
+   "videoSec": 26,
+   "url": "https://www.tiktok.com/@marielaxfit/video/7641957554179935518",
+   "caption": "Functional Core Dumbbell Workout 🔥 Here’s a quick standing core routine that challenges stability, coordination, and control using dumbbells. Workout: • Overhead Knee to Elbow x10 • Around the World x10 • Halos x10 • Overhead March x10 Complete 3 rounds 🤍 We’re using 15lb dumbbells here, but choose a weight that challenges you while still allowing you to keep good form. Save it & give it a try 💪🏼 #nogymnoproblem #homeworkout #deepcore #coreworkout #coreexercises ",
+   "thumb": "assets/8_thumb.webp",
+   "avatar": "assets/8_avatar.webp",
+   "title": "Functional Core Dumbbell Workout",
+   "kind": "reps",
+   "rounds": 3,
+   "equipment": [
+    "Dumbbells"
+   ],
+   "moves": [
+    {
+     "name": "Overhead Knee to Elbow",
+     "amount": "x10"
+    },
+    {
+     "name": "Around the World",
+     "amount": "x10"
+    },
+    {
+     "name": "Halos",
+     "amount": "x10"
+    },
+    {
+     "name": "Overhead March",
+     "amount": "x10"
+    }
+   ],
+   "captionQuote": "Complete 3 rounds. We’re using 15lb dumbbells here",
+   "estMinutes": 11,
+   "minutesFromCreator": false,
+   "goals": [
+    "strength"
+   ],
+   "creatorFollowers": {
+    "tiktok": 473197,
+    "instagram": 529050
+   },
+   "creatorFollowersTotal": 1002247,
+   "avatarUrl": "https://social-catalog-static.oriane.xyz/oriane-handles/tiktok/marielaxfit/pfp.webp"
+  },
+  {
+   "id": "cnt_9256a7babc5d975e5862917d7138",
+   "platform": "tiktok",
+   "creatorHandle": "marielaxfit",
+   "creatorName": "Mariela Tijerina",
+   "views": 2600000,
+   "likes": 144300,
+   "publishedAt": "2026-06-25T21:12:44.000Z",
+   "videoSec": 27,
+   "url": "https://www.tiktok.com/@marielaxfit/video/7655444007836749087",
+   "caption": "Full Body Dumbbell Workout  Here’s another full-body workout that’s simple, effective and easy to add to your routine. All you need is a pair of dumbbells! Workout: • Halos x10 • Overhead Knee to Elbow x10/side • Dumbbell Snatches x10/side • Thrusters x10 Complete 3 rounds 🔥 We’re using 15 lb dumbbells, but choose a weight that feels challenging for you and focus on good form. Save it for your next workout! 💪🏼 #nogymnoproblem #homeworkout #fullbodyworkout #workoutathome #dumbbellworkout ",
+   "thumb": "assets/9_thumb.webp",
+   "avatar": "assets/9_avatar.webp",
+   "title": "Full Body Dumbbell Workout II",
+   "kind": "reps",
+   "rounds": 3,
+   "equipment": [
+    "Dumbbells"
+   ],
+   "moves": [
+    {
+     "name": "Halos",
+     "amount": "x10"
+    },
+    {
+     "name": "Overhead Knee to Elbow",
+     "amount": "x10 / side"
+    },
+    {
+     "name": "Dumbbell Snatches",
+     "amount": "x10 / side"
+    },
+    {
+     "name": "Thrusters",
+     "amount": "x10"
+    }
+   ],
+   "captionQuote": "All you need is a pair of dumbbells!",
+   "estMinutes": 11,
+   "minutesFromCreator": false,
+   "goals": [
+    "strength"
+   ],
+   "creatorFollowers": {
+    "tiktok": 473197,
+    "instagram": 529050
+   },
+   "creatorFollowersTotal": 1002247,
+   "avatarUrl": "https://social-catalog-static.oriane.xyz/oriane-handles/tiktok/marielaxfit/pfp.webp"
+  },
+  {
+   "id": "cnt_9b2dbe571d3cce1568597aa102de",
+   "platform": "instagram",
+   "creatorHandle": "tati.kinesiology",
+   "creatorName": "Tatiana Chap 🌿mind and body awareness | Pain relief",
+   "views": 2072853,
+   "likes": 37159,
+   "publishedAt": "2026-11-12T00:47:38.000Z",
+   "videoSec": 9.432,
+   "url": "https://www.instagram.com/reel/DfnzKS7xlvu/",
+   "caption": "Crunches not working? Try THIS instead 👇🔥\n\nONE move. Two wins. 5 minutes. Zero equipment.\n\n👉 Follow @tati.kinesiology for more simple, science-backed moves\n\nHere’s how:\n✅ Drive your knees to your chest — 10 SLOW reps\n✅ Then 20 FAST reps\n✅ Repeat for 3 rounds\n\n💪 Slow reps → wake up your transverse abs (your natural “corset” that pulls your waist in)\n⚡ Fast reps → spike your heart rate to torch calories\n\nNo gym. No excuses. Just you + 5 minutes. ⏱️\n\n━━━━━━━━━━━━\n👑 WANT MORE THAN A 30-SECOND VIDEO?\n\nJoin my private VIP group for just $4.99/month:\n🎯 Detailed step-by-step workouts you won’t see on my feed\n🔒 A private community that keeps you accountable\n💬 Q&A with ME personally — ask anything, get real answers\n\n🔗 Tap subscriptions on this feel ☝️\n━━━━━━━━━━━━\n\n💬 Drop a 🔥 if you’re trying this today\n📌 Save it for your next workout\n\n. \nNot a medical advice \n\n#CoreWorkout #HomeWorkout #DeepCore #FlatTummy #painrelief",
+   "thumb": "assets/10_thumb.webp",
+   "avatar": "assets/10_avatar.webp",
+   "title": "Knees-to-Chest Core Finisher",
+   "kind": "reps",
+   "rounds": 3,
+   "equipment": [
+    "None"
+   ],
+   "moves": [
+    {
+     "name": "Knees to Chest (slow)",
+     "amount": "10"
+    },
+    {
+     "name": "Knees to Chest (fast)",
+     "amount": "20"
+    }
+   ],
+   "captionQuote": "ONE move. Two wins. 5 minutes. Zero equipment.",
+   "estMinutes": 5,
+   "minutesFromCreator": true,
+   "goals": [
+    "fat"
+   ],
+   "avatarUrl": "https://social-catalog-static.oriane.xyz/oriane-handles/instagram/tati.kinesiology/pfp.webp"
+  }
+ ]
+}

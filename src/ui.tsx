@@ -1,152 +1,491 @@
-import type { ReactNode } from 'react'
-import { PLATFORM_LABEL, formatDate, formatViews, type Plan, type Platform, type Post } from './data'
+import { useState, type CSSProperties, type ReactNode } from 'react'
 
-const asset = (p: string) => `${import.meta.env.BASE_URL}${p}`
+export const asset = (p: string) => {
+  if (/^https?:\/\//.test(p)) return p
+  return `${import.meta.env.BASE_URL}${p.replace(/^\//, '')}`
+}
 
-export function Badge({ platform }: { platform: Platform }) {
-  const cls =
-    platform === 'tiktok'
-      ? 'bg-black text-[#25F4EE]'
-      : platform === 'instagram'
-        ? 'bg-gradient-to-r from-[#F58529] via-[#DD2A7B] to-[#8134AF] text-white'
-        : 'bg-[#FF0033] text-white'
+export function FallbackImg({
+  src,
+  fallbackSrc,
+  initial = 'F',
+  alt = '',
+  className = '',
+  style,
+}: {
+  src?: string | null
+  fallbackSrc?: string | null
+  initial?: string
+  alt?: string
+  className?: string
+  style?: CSSProperties
+}) {
+  const [stage, setStage] = useState<'primary' | 'fallback' | 'empty'>(src ? 'primary' : fallbackSrc ? 'fallback' : 'empty')
+  const [prevSrc, setPrevSrc] = useState(src)
+
+  if (prevSrc !== src) {
+    setPrevSrc(src)
+    setStage(src ? 'primary' : fallbackSrc ? 'fallback' : 'empty')
+  }
+
+  const activeSrc = stage === 'primary' ? src : stage === 'fallback' ? fallbackSrc : null
+
+  if (!activeSrc || stage === 'empty') {
+    return (
+      <div
+        role="img"
+        aria-label={alt || initial}
+        style={style}
+        className={`flex items-center justify-center bg-[var(--bg-secondary)] font-bold text-[var(--accent)] ${className}`}
+      >
+        <span className="text-[1.15em]">{(initial || 'F')[0].toUpperCase()}</span>
+      </div>
+    )
+  }
+
   return (
-    <span className={`inline-flex items-center rounded-md px-1.5 py-[1px] text-[11px] font-bold ${cls}`}>
-      {PLATFORM_LABEL[platform]}
+    <img
+      src={asset(activeSrc)}
+      alt={alt}
+      style={style}
+      className={`object-cover ${className}`}
+      onError={() => {
+        if (stage === 'primary' && fallbackSrc && fallbackSrc !== src) {
+          setStage('fallback')
+        } else {
+          setStage('empty')
+        }
+      }}
+    />
+  )
+}
+
+export function SafeArea({
+  children,
+  className = '',
+}: {
+  children: ReactNode
+  className?: string
+}) {
+  return (
+    <div
+      className={`flex h-full w-full flex-col overflow-hidden bg-[var(--bg-primary)] text-[var(--label-primary)] ${className}`}
+      style={{
+        paddingTop: 'env(safe-area-inset-top, 0px)',
+        paddingBottom: 'env(safe-area-inset-bottom, 0px)',
+      }}
+    >
+      {children}
+    </div>
+  )
+}
+
+export function PrimaryButton({
+  children,
+  onClick,
+  disabled,
+  className = '',
+  type = 'button',
+}: {
+  children: ReactNode
+  onClick?: () => void
+  disabled?: boolean
+  className?: string
+  type?: 'button' | 'submit'
+}) {
+  return (
+    <button
+      type={type}
+      disabled={disabled}
+      onClick={onClick}
+      className={`t-headline flex h-[var(--btn-h)] w-full items-center justify-center rounded-full bg-[var(--accent)] px-6 text-[var(--on-accent)] transition active:scale-[0.98] disabled:opacity-40 ${className}`}
+    >
+      {children}
+    </button>
+  )
+}
+
+export function GlassButton({
+  children,
+  onClick,
+  disabled,
+  className = '',
+  type = 'button',
+}: {
+  children: ReactNode
+  onClick?: () => void
+  disabled?: boolean
+  className?: string
+  type?: 'button' | 'submit'
+}) {
+  return (
+    <button
+      type={type}
+      disabled={disabled}
+      onClick={onClick}
+      className={`glass t-headline flex h-[var(--btn-h)] w-full items-center justify-center rounded-full px-6 text-[var(--label-primary)] transition active:scale-[0.98] disabled:opacity-40 ${className}`}
+    >
+      {children}
+    </button>
+  )
+}
+
+export function GlassIconButton({
+  children,
+  onClick,
+  label,
+  className = '',
+  active = false,
+}: {
+  children: ReactNode
+  onClick?: () => void
+  label: string
+  className?: string
+  active?: boolean
+}) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      onClick={onClick}
+      className={`glass flex h-[var(--tap)] w-[var(--tap)] shrink-0 items-center justify-center rounded-full transition active:scale-95 ${
+        active ? 'text-[var(--accent)]' : 'text-[var(--label-primary)]'
+      } ${className}`}
+    >
+      {children}
+    </button>
+  )
+}
+
+export function Pill({
+  children,
+  selected = false,
+  onClick,
+  className = '',
+}: {
+  children: ReactNode
+  selected?: boolean
+  onClick?: () => void
+  className?: string
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={selected}
+      className={`t-subhead inline-flex h-[var(--tap)] shrink-0 items-center justify-center rounded-full px-[18px] font-semibold transition active:scale-[0.97] ${
+        selected
+          ? 'bg-[var(--accent)] text-[var(--on-accent)]'
+          : 'glass text-[var(--label-primary)]'
+      } ${className}`}
+    >
+      {children}
+    </button>
+  )
+}
+
+export function LimeCheck({ size = 24 }: { size?: number }) {
+  return (
+    <span
+      style={{ width: size, height: size }}
+      className="inline-flex shrink-0 items-center justify-center rounded-full bg-[var(--accent)] text-[var(--on-accent)]"
+    >
+      <svg width={size * 0.56} height={size * 0.56} viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path
+          d="M3.2 8.4L6.4 11.6L12.8 4.8"
+          stroke="currentColor"
+          strokeWidth="2.3"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
     </span>
   )
 }
 
-export function Avatar({ post, size = 32 }: { post: Post; size?: number }) {
-  if (post.avatar)
-    return (
-      <img
-        src={asset(post.avatar)}
-        alt=""
-        style={{ width: size, height: size }}
-        className="shrink-0 rounded-full object-cover ring-1 ring-white/10"
+export function OptionRow({
+  icon,
+  title,
+  subtitle,
+  selected = false,
+  onClick,
+}: {
+  icon: ReactNode
+  title: string
+  subtitle: string
+  selected?: boolean
+  onClick?: () => void
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={selected}
+      className={`flex h-[76px] w-full items-center gap-3.5 rounded-[var(--r-row)] bg-[var(--bg-secondary)] px-4 text-left transition active:scale-[0.99] ${
+        selected ? 'ring-2 ring-[var(--accent)]' : 'ring-1 ring-white/5'
+      }`}
+    >
+      <span className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-xl bg-[var(--bg-tertiary)] text-[var(--label-primary)]">
+        {icon}
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="t-headline block truncate text-[var(--label-primary)]">{title}</span>
+        <span className="t-footnote block truncate text-[var(--label-secondary)]">{subtitle}</span>
+      </span>
+      {selected ? (
+        <LimeCheck size={24} />
+      ) : (
+        <span className="h-6 w-6 shrink-0 rounded-full border-2 border-[var(--label-tertiary)]" />
+      )}
+    </button>
+  )
+}
+
+export function PhotoTile({
+  image,
+  label,
+  selected = false,
+  onClick,
+}: {
+  image: string
+  label: string
+  selected?: boolean
+  onClick?: () => void
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={selected}
+      className={`relative aspect-[1.22/1] w-full overflow-hidden rounded-[var(--r-card)] bg-[var(--bg-secondary)] text-left transition active:scale-[0.98] ${
+        selected ? 'ring-[3px] ring-[var(--accent)]' : 'ring-1 ring-white/10'
+      }`}
+    >
+      <FallbackImg src={image} initial={label} alt={label} className="h-full w-full" />
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{ background: 'linear-gradient(to bottom, rgba(0,0,0,0.05) 30%, rgba(0,0,0,0.72) 100%)' }}
       />
-    )
+      {selected && (
+        <span className="absolute right-2.5 top-2.5">
+          <LimeCheck size={24} />
+        </span>
+      )}
+      <span className="t-headline absolute bottom-3 left-3.5 text-white">{label}</span>
+    </button>
+  )
+}
+
+export function GroupedList({
+  children,
+  className = '',
+}: {
+  children: ReactNode
+  className?: string
+}) {
   return (
-    <div
-      style={{ width: size, height: size, fontSize: size * 0.42 }}
-      className="flex shrink-0 items-center justify-center rounded-full bg-card2 font-bold text-lime ring-1 ring-white/10"
-    >
-      {post.creatorHandle[0].toUpperCase()}
+    <div className={`overflow-hidden rounded-[var(--r-card)] bg-[var(--bg-secondary)] ${className}`}>
+      {children}
     </div>
   )
 }
 
-export function Thumb({ post, className = '', style }: { post: Post; className?: string; style?: React.CSSProperties }) {
-  return <img src={asset(post.thumb)} alt="" className={`object-cover ${className}`} style={style} />
+export function MoveRow({
+  index,
+  name,
+  amount,
+  isFirst = false,
+}: {
+  index: number
+  name: string
+  amount: string
+  isFirst?: boolean
+}) {
+  return (
+    <div className="relative flex min-h-[54px] items-center gap-3 px-4 py-3">
+      {!isFirst && (
+        <span
+          className="pointer-events-none absolute right-0 top-0 h-[0.5px]"
+          style={{ left: 58, background: 'var(--separator)' }}
+        />
+      )}
+      <span className="t-footnote flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--bg-tertiary)] font-semibold text-[var(--label-secondary)]">
+        {index}
+      </span>
+      <span className="t-subhead min-w-0 flex-1 truncate font-medium text-[var(--label-primary)]">{name}</span>
+      <span className="t-subhead shrink-0 font-semibold text-[var(--label-secondary)]">{amount}</span>
+    </div>
+  )
 }
 
-export function CreatorMeta({ post, size = 32, prefix }: { post: Post; size?: number; prefix?: string }) {
+export type RowStatus = 'done' | 'running' | 'waiting'
+
+export function StatusRow({
+  status,
+  label,
+  trailing,
+}: {
+  status: RowStatus
+  label: string
+  trailing?: string
+}) {
   return (
-    <div className="flex min-w-0 items-center gap-2">
-      <Avatar post={post} size={size} />
-      <div className="min-w-0">
-        <div className="flex items-center gap-1.5">
-          <b className="truncate text-[14px]">
-            {prefix}@{post.creatorHandle}
-          </b>
-          <Badge platform={post.platform} />
+    <div className="flex min-h-[40px] items-center gap-3">
+      {status === 'done' && <LimeCheck size={22} />}
+      {status === 'running' && (
+        <span className="anim-spin inline-block h-[22px] w-[22px] shrink-0 rounded-full border-2 border-[var(--bg-tertiary)] border-t-[var(--accent)]" />
+      )}
+      {status === 'waiting' && (
+        <span className="inline-block h-[22px] w-[22px] shrink-0 rounded-full border-2 border-[var(--label-tertiary)]" />
+      )}
+      <span
+        className={`t-subhead flex-1 ${
+          status === 'waiting' ? 'text-[var(--label-tertiary)]' : 'text-[var(--label-primary)]'
+        }`}
+      >
+        {label}
+      </span>
+      {trailing && (
+        <span className="t-footnote shrink-0 text-[var(--label-secondary)]">{trailing}</span>
+      )}
+    </div>
+  )
+}
+
+export function Stepper({
+  value,
+  unit,
+  onDecrement,
+  onIncrement,
+  big = false,
+}: {
+  value: string | number
+  unit?: string
+  onDecrement: () => void
+  onIncrement: () => void
+  big?: boolean
+}) {
+  return (
+    <div className="flex items-center justify-center gap-5">
+      <GlassIconButton label="Decrease" onClick={onDecrement}>
+        <span className="text-[22px] leading-none">−</span>
+      </GlassIconButton>
+      <div className="min-w-[72px] text-center">
+        <div
+          className={
+            big
+              ? 'text-[96px] font-bold leading-none tracking-[-0.03em] text-[var(--accent)] tabular-nums'
+              : 't-title-1 text-[var(--label-primary)] tabular-nums'
+          }
+        >
+          {value}
         </div>
-        <p className="mt-0.5 text-[12px] font-semibold text-mute">
-          ▶ {formatViews(post.views)} views · {formatDate(post.publishedAt)}
-        </p>
+        {unit && <div className="t-footnote mt-1 text-[var(--label-secondary)]">{unit}</div>}
       </div>
+      <GlassIconButton label="Increase" onClick={onIncrement}>
+        <span className="text-[22px] leading-none">+</span>
+      </GlassIconButton>
     </div>
   )
 }
 
-export function WatchLink({ post, className = '' }: { post: Post; className?: string }) {
+export function SegmentedProgress({
+  total,
+  completed,
+  current,
+}: {
+  total: number
+  completed: number
+  current?: number
+}) {
+  const count = Math.max(1, total)
   return (
-    <a
-      href={post.url}
-      target="_blank"
-      rel="noreferrer"
-      onClick={(e) => e.stopPropagation()}
-      className={`rounded-full bg-black/65 px-3 py-1.5 text-[12px] font-bold text-white backdrop-blur hover:bg-black/80 ${className}`}
-    >
-      Watch on {PLATFORM_LABEL[post.platform]} ↗
-    </a>
-  )
-}
-
-export function AlsoOn({ plan }: { plan: Plan }) {
-  if (!plan.alsoOn) return null
-  return (
-    <div className="flex items-center gap-1.5 text-[12px] font-semibold text-soft">
-      <span>Also on</span>
-      <a href={plan.alsoOn.url} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>
-        <Badge platform={plan.alsoOn.platform} />
-      </a>
-      <span className="text-mute">· {formatViews(plan.alsoOn.views)} views · shown once</span>
+    <div className="flex w-full gap-1" role="progressbar" aria-valuenow={completed} aria-valuemax={count}>
+      {Array.from({ length: count }).map((_, i) => {
+        const isDone = i < completed
+        const isCurrent = current !== undefined && i === current
+        return (
+          <div
+            key={i}
+            className="h-1 flex-1 rounded-full transition-colors duration-200"
+            style={{
+              background: isDone
+                ? 'var(--accent)'
+                : isCurrent
+                  ? 'rgba(200, 255, 61, 0.55)'
+                  : 'rgba(255, 255, 255, 0.2)',
+            }}
+          />
+        )
+      })}
     </div>
   )
 }
 
-export function MoveRows({ plan, limit, size = 14 }: { plan: Plan; limit?: number; size?: number }) {
-  const moves = limit ? plan.moves.slice(0, limit) : plan.moves
+export function StepIndicator({ step, total = 3 }: { step: number; total?: number }) {
   return (
-    <div>
-      {moves.map((m, i) => (
-        <div key={i} className="flex items-center gap-3 border-t border-line py-2.5 first:border-t-0">
-          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-card2 text-[12px] font-bold text-soft">
-            {i + 1}
-          </span>
-          <span className="flex-1 font-semibold leading-tight" style={{ fontSize: size }}>
-            {m.name}
-          </span>
-          <span className="shrink-0 font-bold text-lime" style={{ fontSize: size }}>
-            {m.amount}
-          </span>
-        </div>
+    <div className="flex items-center gap-1.5">
+      {Array.from({ length: total }).map((_, i) => (
+        <span
+          key={i}
+          className="h-[3px] w-7 rounded-full transition-colors"
+          style={{ background: i < step ? 'var(--accent)' : 'var(--bg-tertiary)' }}
+        />
       ))}
     </div>
   )
 }
 
-export function PrimaryButton({ children, onClick, className = '' }: { children: ReactNode; onClick?: () => void; className?: string }) {
+export function TabBar({
+  active,
+  onSelect,
+}: {
+  active: 'today' | 'profile'
+  onSelect: (tab: 'today' | 'profile') => void
+}) {
   return (
-    <button
-      onClick={onClick}
-      className={`h-14 rounded-full bg-lime px-6 text-[17px] font-bold text-black transition active:scale-[.98] ${className}`}
-    >
-      {children}
-    </button>
-  )
-}
-
-export function GhostButton({ children, onClick, className = '' }: { children: ReactNode; onClick?: () => void; className?: string }) {
-  return (
-    <button
-      onClick={onClick}
-      className={`h-14 rounded-full bg-card px-6 text-[16px] font-bold text-white transition active:scale-[.98] ${className}`}
-    >
-      {children}
-    </button>
-  )
-}
-
-export function IconButton({ children, onClick, label }: { children: ReactNode; onClick?: () => void; label: string }) {
-  return (
-    <button
-      aria-label={label}
-      onClick={onClick}
-      className="flex h-10 w-10 items-center justify-center rounded-full bg-black/55 text-[18px] text-white backdrop-blur"
-    >
-      {children}
-    </button>
-  )
-}
-
-export function Screen({ children, footer }: { children: ReactNode; footer?: ReactNode }) {
-  return (
-    <div className="flex h-full flex-col bg-ink">
-      <div className="no-scrollbar flex-1 overflow-y-auto">{children}</div>
-      {footer && <div className="shrink-0 px-5 pb-6 pt-3">{footer}</div>}
-    </div>
+    <nav aria-label="Primary" className="pointer-events-none flex justify-center pb-3 pt-2">
+      <div className="glass pointer-events-auto inline-flex items-center gap-1 rounded-full p-1">
+        <button
+          type="button"
+          onClick={() => onSelect('today')}
+          className={`flex h-[44px] min-w-[96px] flex-col items-center justify-center rounded-full px-5 transition ${
+            active === 'today'
+              ? 'bg-white/15 text-[var(--accent)]'
+              : 'text-[var(--label-secondary)] hover:text-white'
+          }`}
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M12 2C12 2 17 7.2 17 13a5 5 0 1 1-10 0c0-2.5 1.3-4.7 2.5-6.2.2 1.6 1 2.7 2 3.2-.3-2.5.5-5.5.5-8Z"
+              stroke="currentColor"
+              strokeWidth="1.9"
+              strokeLinejoin="round"
+            />
+          </svg>
+          <span className="t-caption mt-0.5 font-semibold">Today</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => onSelect('profile')}
+          className={`flex h-[44px] min-w-[96px] flex-col items-center justify-center rounded-full px-5 transition ${
+            active === 'profile'
+              ? 'bg-white/15 text-[var(--accent)]'
+              : 'text-[var(--label-secondary)] hover:text-white'
+          }`}
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="8.5" r="3.5" stroke="currentColor" strokeWidth="1.9" />
+            <path
+              d="M5 19.5c1.4-3.1 4-4.5 7-4.5s5.6 1.4 7 4.5"
+              stroke="currentColor"
+              strokeWidth="1.9"
+              strokeLinecap="round"
+            />
+          </svg>
+          <span className="t-caption mt-0.5 font-semibold">Profile</span>
+        </button>
+      </div>
+    </nav>
   )
 }

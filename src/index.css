@@ -1,26 +1,142 @@
 @import "tailwindcss";
 
-@theme {
-  --color-lime: #c8ff3d;
-  --color-ink: #0b0b0c;
-  --color-card: #1a1a1d;
-  --color-card2: #232327;
-  --color-line: #2c2c2e;
-  --color-mute: #8e8e93;
-  --color-soft: #c7c7cc;
+:root {
+  --bg-primary: #000000;
+  --bg-secondary: #1C1C1E;
+  --bg-tertiary: #2C2C2E;
+  --label-primary: #FFFFFF;
+  --label-secondary: rgba(235, 235, 245, 0.6);
+  --label-tertiary: rgba(235, 235, 245, 0.3);
+  --separator: rgba(84, 84, 88, 0.6);
+  --glass: rgba(255, 255, 255, 0.12);
+  --glass-stroke: rgba(255, 255, 255, 0.18);
+  --accent: #C8FF3D;
+  --on-accent: #000000;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+  --r-card: 22px;
+  --r-row: 20px;
+  --r-hero: 28px;
+  --btn-h: 52px;
+  --tap: 44px;
 }
 
-html, body, #root { height: 100%; }
+@theme {
+  --color-lime: #C8FF3D;
+  --color-ink: #000000;
+  --color-card: #1C1C1E;
+  --color-card2: #2C2C2E;
+  --color-line: rgba(84, 84, 88, 0.6);
+  --color-mute: rgba(235, 235, 245, 0.6);
+  --color-soft: rgba(235, 235, 245, 0.82);
+}
+
+html, body, #root {
+  height: 100%;
+  overflow-x: hidden;
+}
+
 body {
   margin: 0;
   background: #050506;
-  color: #fff;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
+  color: var(--label-primary);
+  font-family: var(--font);
   -webkit-font-smoothing: antialiased;
 }
-button { cursor: pointer; }
+
+button {
+  cursor: pointer;
+}
+
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-stroke);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.t-large-title { font-size: 34px; line-height: 41px; font-weight: 700; letter-spacing: -0.02em; }
+.t-title-1 { font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.015em; }
+.t-title-2 { font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -0.01em; }
+.t-title-3 { font-size: 20px; line-height: 25px; font-weight: 600; }
+.t-headline { font-size: 17px; line-height: 22px; font-weight: 600; }
+.t-body { font-size: 17px; line-height: 22px; font-weight: 400; }
+.t-subhead { font-size: 15px; line-height: 20px; font-weight: 400; }
+.t-footnote { font-size: 13px; line-height: 18px; font-weight: 400; }
+.t-caption { font-size: 12px; line-height: 16px; font-weight: 400; }
+
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { scrollbar-width: none; }
-input[type=range].ff-range { -webkit-appearance: none; appearance: none; height: 4px; border-radius: 4px; outline: none; }
-input[type=range].ff-range::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; border-radius: 50%; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.4); }
-input[type=range].ff-range::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 0; }
+
+input[type=range].ff-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  outline: none;
+}
+input[type=range].ff-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+input[type=range].ff-range::-moz-range-thumb {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #fff;
+  border: 0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+@keyframes pushIn {
+  from { opacity: 0; transform: translateX(28px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(36px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes checkPop {
+  0% { opacity: 0; transform: scale(0.45); }
+  65% { opacity: 1; transform: scale(1.08); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes driftUp {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-50%); }
+}
+
+@keyframes driftDown {
+  0% { transform: translateY(-50%); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes slowZoom {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.anim-push { animation: pushIn 350ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.anim-slide-up { animation: slideUp 350ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.anim-check { animation: checkPop 450ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.anim-fade-up { animation: fadeUp 400ms ease-out 180ms both; }
+.anim-drift-up { animation: driftUp 26s linear infinite; }
+.anim-drift-down { animation: driftDown 26s linear infinite; }
+.anim-slow-zoom { animation: slowZoom 8s ease-in-out infinite; }
+.anim-spin { animation: spin 0.85s linear infinite; }

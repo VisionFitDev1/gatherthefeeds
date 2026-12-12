@@ -1,90 +1,219 @@
-import { Navigate, useNavigate, useSearchParams } from 'react-router-dom'
-import { equipmentLabel, summary } from '../data'
+import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import {
+  FOCUS_LABEL,
+  PLANS,
+  PLATFORM_LABEL,
+  WHERE_SHORT_KIT,
+  formatCount,
+  planSummaryLine,
+  type Plan,
+} from '../data'
 import { useStore } from '../store'
-import { AlsoOn, CreatorMeta, GhostButton, MoveRows, PrimaryButton, Screen, Thumb, WatchLink } from '../ui'
+import {
+  FallbackImg,
+  GlassButton,
+  GlassIconButton,
+  PrimaryButton,
+  SafeArea,
+  TabBar,
+} from '../ui'
 
 export default function Today() {
-  const { feed, saved, toggleSaved, prefs, onboarded } = useStore()
+  const { answers, matchResult, todayPlan, setActivePlanId, setSession, todayDone } = useStore()
   const nav = useNavigate()
-  const [params, setParams] = useSearchParams()
-  const i = Math.min(Math.max(0, Math.floor(Number(params.get('i'))) || 0), Math.max(0, feed.length - 1))
-  const setI = (n: number) => setParams({ i: String(n) }, { replace: true })
-  if (!onboarded) return <Navigate to="/" replace />
-  if (!feed.length) return <Navigate to="/caught-up" replace />
-  const plan = feed[i]
-  const isSaved = saved.includes(plan.id)
-  const next = () => (i + 1 < feed.length ? setI(i + 1) : nav('/caught-up'))
+  const [swapOpen, setSwapOpen] = useState(false)
+
+  const matches = matchResult.plans
+  const others = matches.filter((p) => p.id !== todayPlan.id)
+  const swapChoices: Plan[] = others.length > 0 ? others : PLANS.filter((p) => p.id !== todayPlan.id).slice(0, 4)
+
+  const startWorkout = (plan: Plan) => {
+    setSession(null)
+    nav(`/workout/${plan.id}`)
+  }
+
+  const whyText = (() => {
+    const focus = FOCUS_LABEL[answers.focus]
+    const kit = WHERE_SHORT_KIT[answers.where].toLowerCase()
+    if (matchResult.relaxed === 'time') {
+      return `Nothing under ${answers.minutes} min, here's a ${todayPlan.estMinutes}-min one.`
+    }
+    if (matchResult.relaxed === 'focus') {
+      return `No exact ${focus.toLowerCase()} match here, showing the top ${kit} plan.`
+    }
+    if (matches[0]?.id !== todayPlan.id) {
+      return `${focus}, ${kit}, under ${answers.minutes} min. Picked from your ${matches.length} matches.`
+    }
+    return `${focus}, ${kit}, under ${answers.minutes} min. The most-watched of your ${matches.length} match${matches.length === 1 ? '' : 'es'}.`
+  })()
 
   return (
-    <Screen
-      footer={
-        <div className="flex gap-3">
-          <GhostButton onClick={() => toggleSaved(plan.id)} className="w-[120px] shrink-0">
-            {isSaved ? '♥ Saved' : '♡ Save'}
-          </GhostButton>
-          <PrimaryButton onClick={() => nav(`/plan/${plan.id}`)} className="flex-1">
-            Start workout
-          </PrimaryButton>
-        </div>
-      }
-    >
-      <div className="px-5 pt-10">
-        <div className="flex items-end justify-between">
+    <SafeArea className="relative">
+      <div className="no-scrollbar flex-1 overflow-y-auto px-4 pb-24 pt-5">
+        <header className="flex items-start justify-between">
           <div>
-            <p className="text-[12px] font-bold tracking-[.12em] text-mute">TODAY</p>
-            <p className="text-[17px] font-bold">
-              {i + 1} of {feed.length}
+            <h1 className="t-large-title">Today</h1>
+            <p className="t-footnote mt-0.5 text-[var(--label-secondary)]">
+              {FOCUS_LABEL[answers.focus]} · {answers.minutes} min · {WHERE_SHORT_KIT[answers.where]}
             </p>
           </div>
-          <button onClick={() => nav('/setup')} className="text-right text-[13px] font-semibold text-mute hover:text-white">
-            {prefs.minutes === 45 ? '45+ min' : `≤ ${prefs.minutes} min`} · {prefs.kit.join(', ')} ✎
+          <GlassIconButton label="Edit preferences" onClick={() => nav('/onboarding/focus')}>
+            <span className="text-[18px] tracking-widest leading-none">•••</span>
+          </GlassIconButton>
+        </header>
+
+        {todayDone && (
+          <button
+            type="button"
+            onClick={() => nav('/today-done')}
+            className="mt-3 flex w-full items-center justify-between rounded-2xl bg-[var(--bg-secondary)] px-4 py-2.5 text-left ring-1 ring-[var(--accent)]/35"
+          >
+            <span className="t-footnote font-semibold text-[var(--accent)]">
+              Today&apos;s workout completed · View summary
+            </span>
+            <span className="t-footnote text-[var(--label-secondary)]">›</span>
           </button>
+        )}
+
+        <div
+          role="button"
+          tabIndex={0}
+          onClick={() => nav(`/plan/${todayPlan.id}`)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') nav(`/plan/${todayPlan.id}`)
+          }}
+          className="relative mt-4 h-[488px] w-full cursor-pointer overflow-hidden rounded-[var(--r-hero)] bg-[var(--bg-secondary)] ring-1 ring-white/10"
+        >
+          <FallbackImg
+            src={todayPlan.thumb}
+            initial={todayPlan.creatorHandle}
+            alt={todayPlan.title}
+            className="h-full w-full"
+          />
+
+          <div
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(to bottom, rgba(0,0,0,0.22) 0%, rgba(0,0,0,0.05) 36%, rgba(0,0,0,0.72) 68%, rgba(0,0,0,0.96) 100%)',
+            }}
+          />
+
+          <a
+            href={todayPlan.url}
+            target="_blank"
+            rel="noreferrer"
+            onClick={(e) => e.stopPropagation()}
+            className="glass t-caption absolute right-3.5 top-3.5 inline-flex h-9 items-center gap-1 rounded-full px-3.5 font-semibold text-white transition hover:bg-white/20"
+          >
+            <span>↗</span>
+            <span>Watch on {PLATFORM_LABEL[todayPlan.platform]}</span>
+          </a>
+
+          <div className="absolute inset-x-0 bottom-0 p-4">
+            <p className="t-caption font-semibold tracking-[0.08em] text-[var(--accent)]">YOUR WORKOUT</p>
+
+            <div className="mt-1.5 flex items-center gap-2">
+              <div className="h-5 w-5 overflow-hidden rounded-full bg-[var(--bg-tertiary)]">
+                <FallbackImg
+                  src={todayPlan.avatarUrl}
+                  fallbackSrc={todayPlan.avatar}
+                  initial={todayPlan.creatorHandle}
+                  className="h-full w-full"
+                />
+              </div>
+              <span className="t-footnote truncate text-white/85">
+                <strong className="font-semibold text-white">@{todayPlan.creatorHandle}</strong> ·{' '}
+                {PLATFORM_LABEL[todayPlan.platform]} · {formatCount(todayPlan.views)} views
+              </span>
+            </div>
+
+            <h2 className="t-title-2 mt-1.5 text-white">{todayPlan.title}</h2>
+            <p className="t-footnote mt-1 text-[var(--label-secondary)]">{planSummaryLine(todayPlan)}</p>
+
+            <div className="mt-4 flex items-center gap-2.5" onClick={(e) => e.stopPropagation()}>
+              <PrimaryButton className="flex-1" onClick={() => startWorkout(todayPlan)}>
+                Start
+              </PrimaryButton>
+              <GlassButton className="!w-auto shrink-0 px-6" onClick={() => setSwapOpen(true)}>
+                Swap
+              </GlassButton>
+            </div>
+          </div>
         </div>
-        <div className="mt-2.5 flex gap-1">
-          {feed.map((_, k) => (
-            <button
-              key={k}
-              aria-label={`Plan ${k + 1}`}
-              onClick={() => setI(k)}
-              className={`h-1 flex-1 rounded-full ${k <= i ? 'bg-lime' : 'bg-[#3A3A3E]'}`}
-            />
-          ))}
-        </div>
+
+        <p className="t-footnote mt-3.5 flex items-start gap-2 px-1 text-[var(--label-secondary)]">
+          <span className="text-[var(--accent)]" aria-hidden="true">✦</span>
+          <span>{whyText}</span>
+        </p>
       </div>
 
-      <div key={plan.id} className="mx-4 mt-4 overflow-hidden rounded-[24px] bg-card" style={{ animation: 'ffIn .25s ease-out' }}>
-        <button onClick={() => nav(`/plan/${plan.id}`)} className="relative block h-[220px] w-full">
-          <Thumb post={plan} className="h-full w-full" style={{ objectPosition: 'center 30%' }} />
-          <WatchLink post={plan} className="absolute bottom-3 right-3" />
-        </button>
-        <div className="p-4">
-          <CreatorMeta post={plan} />
-          <h2 className="mt-3 text-[21px] font-extrabold leading-tight">{plan.title}</h2>
-          <div className="mt-2 flex flex-wrap gap-2">
-            <span className="rounded-lg bg-lime/15 px-2 py-1 text-[12px] font-bold text-lime">{summary(plan)}</span>
-            <span className="rounded-lg bg-card2 px-2 py-1 text-[12px] font-bold text-soft">{equipmentLabel(plan)}</span>
-          </div>
-          {plan.alsoOn && (
-            <div className="mt-2">
-              <AlsoOn plan={plan} />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0">
+        <TabBar
+          active="today"
+          onSelect={(t) => {
+            if (t === 'profile') nav('/profile')
+          }}
+        />
+      </div>
+
+      {swapOpen && (
+        <div
+          className="absolute inset-0 z-30 flex flex-col justify-end bg-black/70 backdrop-blur-xs"
+          onClick={() => setSwapOpen(false)}
+        >
+          <div
+            className="anim-slide-up max-h-[78%] overflow-hidden rounded-t-[28px] bg-[var(--bg-secondary)] px-5 pb-6 pt-3 ring-1 ring-white/10"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-white/25" />
+            <div className="flex items-center justify-between">
+              <div>
+                <h2 className="t-title-3">Swap today&apos;s workout</h2>
+                <p className="t-footnote mt-0.5 text-[var(--label-secondary)]">
+                  {others.length > 0 ? `${others.length} other match${others.length === 1 ? '' : 'es'}` : 'Other creator plans'}
+                </p>
+              </div>
+              <GlassIconButton label="Close" onClick={() => setSwapOpen(false)}>
+                <span className="text-[18px] leading-none">×</span>
+              </GlassIconButton>
             </div>
-          )}
-          <div className="mt-2">
-            <MoveRows plan={plan} limit={4} />
+
+            <div className="no-scrollbar mt-4 max-h-[340px] space-y-2.5 overflow-y-auto pr-0.5">
+              {swapChoices.map((p) => (
+                <button
+                  key={p.id}
+                  type="button"
+                  onClick={() => {
+                    setActivePlanId(p.id)
+                    setSwapOpen(false)
+                  }}
+                  className="flex w-full items-center gap-3 rounded-[20px] bg-[var(--bg-tertiary)]/75 p-2.5 text-left transition hover:bg-[var(--bg-tertiary)] active:scale-[0.99]"
+                >
+                  <div className="h-[68px] w-[54px] shrink-0 overflow-hidden rounded-xl bg-[var(--bg-primary)]">
+                    <FallbackImg src={p.thumb} initial={p.creatorHandle} className="h-full w-full" />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="t-subhead truncate font-semibold text-white">{p.title}</div>
+                    <div className="t-caption mt-0.5 truncate text-[var(--label-secondary)]">
+                      @{p.creatorHandle} · {formatCount(p.views)} views
+                    </div>
+                    <div className="t-caption mt-0.5 truncate text-[var(--label-tertiary)]">
+                      {planSummaryLine(p)}
+                    </div>
+                  </div>
+                  <span className="t-footnote shrink-0 pr-1 font-semibold text-[var(--accent)]">Pick</span>
+                </button>
+              ))}
+            </div>
+
+            <div className="mt-4">
+              <GlassButton onClick={() => setSwapOpen(false)}>Keep this workout</GlassButton>
+            </div>
           </div>
-          {plan.moves.length > 4 && <p className="text-[12px] text-mute">+ {plan.moves.length - 4} more moves</p>}
-          <p className="mt-2 text-[12px] text-mute">✎ Plan from @{plan.creatorHandle}’s caption</p>
         </div>
-      </div>
-      <div className="flex justify-between px-5 pb-2 pt-3 text-[14px] font-semibold">
-        <button disabled={i === 0} onClick={() => setI(i - 1)} className="text-mute disabled:opacity-30">
-          ← Back
-        </button>
-        <button onClick={next} className="text-white">
-          {i + 1 < feed.length ? 'Next plan →' : 'Finish →'}
-        </button>
-      </div>
-      <style>{`@keyframes ffIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}`}</style>
-    </Screen>
+      )}
+    </SafeArea>
   )
 }

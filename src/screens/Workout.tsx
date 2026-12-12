@@ -84,9 +84,13 @@ export default function Workout() {
         target="_blank"
         rel="noreferrer"
         onClick={() => secs !== null && setPaused(true)}
-        className="relative mx-5 mt-4 block h-[200px] shrink-0 overflow-hidden rounded-[22px] bg-card"
+        className="relative mx-5 mt-4 block h-[280px] shrink-0 overflow-hidden rounded-[22px] bg-card"
       >
-        <Thumb post={plan} className="h-full w-full" style={{ objectPosition: 'center 30%' }} />
+        {cur.m.frame ? (
+          <img src={`${import.meta.env.BASE_URL}${cur.m.frame}`} alt={cur.m.name} className="h-full w-full object-cover" style={{ objectPosition: 'center 38%' }} />
+        ) : (
+          <Thumb post={plan} className="h-full w-full" style={{ objectPosition: 'center 30%' }} />
+        )}
         <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
         <div className="absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full bg-black/65 py-1 pl-1 pr-2.5 backdrop-blur">
           <Avatar post={plan} size={24} />

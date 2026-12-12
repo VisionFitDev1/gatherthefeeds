@@ -18,6 +18,7 @@ export interface Post {
 export interface Move {
   name: string
   amount: string
+  frame?: string
 }
 
 export interface Plan extends Post {

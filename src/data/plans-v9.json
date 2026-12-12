@@ -27,25 +27,25 @@
         {
           "name": "Alternating Single-Arm DB Squat",
           "amount": "x10",
-          "frameUrl": "https://social-catalog-static.oriane.xyz/oriane-frames/tiktok/7640236723691375903/4_6.87.e5dbf0ad319fb5aa71c11bf5298b66b9.3928468_3955963.webp",
+          "frameUrl": "assets/frames/cnt_50a48d6ddbbadd031dcaf0342e69_4.webp",
           "frameTimestampSec": 6.87
         },
         {
           "name": "Double DB Ground-to-Overhead",
           "amount": "x10",
-          "frameUrl": "https://social-catalog-static.oriane.xyz/oriane-frames/tiktok/7640236723691375903/5_11.10.e5dbf0ad319fb5aa71c11bf5298b66b9.3955964_3978485.webp",
+          "frameUrl": "assets/frames/cnt_50a48d6ddbbadd031dcaf0342e69_5.webp",
           "frameTimestampSec": 11.1
         },
         {
           "name": "Halo Squat",
           "amount": "x10",
-          "frameUrl": "https://social-catalog-static.oriane.xyz/oriane-frames/tiktok/7640236723691375903/6_15.63.e5dbf0ad319fb5aa71c11bf5298b66b9.3978486_4001895.webp",
+          "frameUrl": "assets/frames/cnt_50a48d6ddbbadd031dcaf0342e69_6.webp",
           "frameTimestampSec": 15.63
         },
         {
           "name": "Alternating Knee Drive Squat",
           "amount": "x10",
-          "frameUrl": "https://social-catalog-static.oriane.xyz/oriane-frames/tiktok/7640236723691375903/7_19.60.e5dbf0ad319fb5aa71c11bf5298b66b9.4001896_4027787.webp",
+          "frameUrl": "assets/frames/cnt_50a48d6ddbbadd031dcaf0342e69_7.webp",
           "frameTimestampSec": 19.6
         }
       ],
@@ -103,7 +103,8 @@
         },
         {
           "name": "Superman",
-          "amount": "20 sec"
+          "amount": "20 sec",
+          "frameUrl": "assets/frames/cnt_c488ef528edb7ef82959c793369d_4.webp"
         }
       ],
       "captionQuote": "5 EXOS | 20 SEC EACH EXERCISE | 10 SEC REST. Bonus: you can 3 ROUNDS if you want",
@@ -208,27 +209,33 @@
       "moves": [
         {
           "name": "RDL to Lateral Raise",
-          "amount": "30 sec"
+          "amount": "30 sec",
+          "frameUrl": "assets/frames/cnt_a55b66b3c509735e50022cbac8f5_2.webp"
         },
         {
           "name": "DB Hammer Curl",
-          "amount": "30 sec"
+          "amount": "30 sec",
+          "frameUrl": "assets/frames/cnt_a55b66b3c509735e50022cbac8f5_3.webp"
         },
         {
           "name": "Overhead Triceps Extension",
-          "amount": "30 sec"
+          "amount": "30 sec",
+          "frameUrl": "assets/frames/cnt_a55b66b3c509735e50022cbac8f5_4.webp"
         },
         {
           "name": "Squat to Overhead Press",
-          "amount": "30 sec"
+          "amount": "30 sec",
+          "frameUrl": "assets/frames/cnt_a55b66b3c509735e50022cbac8f5_5.webp"
         },
         {
           "name": "Kneeling Front Raise",
-          "amount": "30 sec"
+          "amount": "30 sec",
+          "frameUrl": "assets/frames/cnt_a55b66b3c509735e50022cbac8f5_6.webp"
         },
         {
           "name": "DB Chest Fly",
-          "amount": "30 sec"
+          "amount": "30 sec",
+          "frameUrl": "assets/frames/cnt_a55b66b3c509735e50022cbac8f5_7.webp"
         }
       ],
       "captionQuote": "3 rounds | 30 sec work | 30 sec rest",
@@ -323,15 +330,18 @@
       "moves": [
         {
           "name": "Overhead Raises",
-          "amount": "x12"
+          "amount": "x12",
+          "frameUrl": "assets/frames/cnt_cafdeb2d766e6d776db651aed4a7_2.webp"
         },
         {
           "name": "Upright Row",
-          "amount": "x15"
+          "amount": "x15",
+          "frameUrl": "assets/frames/cnt_cafdeb2d766e6d776db651aed4a7_3.webp"
         },
         {
           "name": "Shoulder Press",
-          "amount": "x12"
+          "amount": "x12",
+          "frameUrl": "assets/frames/cnt_cafdeb2d766e6d776db651aed4a7_4.webp"
         },
         {
           "name": "French Press",
@@ -373,19 +383,23 @@
       "moves": [
         {
           "name": "Back Lunge → Knee Drive",
-          "amount": "15 / side"
+          "amount": "15 / side",
+          "frameUrl": "assets/frames/cnt_fbbe823b804ffcc99057b33b4582_6.webp"
         },
         {
           "name": "Curtsy Lunge → Side Lunge",
-          "amount": "15 / side"
+          "amount": "15 / side",
+          "frameUrl": "assets/frames/cnt_fbbe823b804ffcc99057b33b4582_1.webp"
         },
         {
           "name": "Front Lunge → Back Lunge",
-          "amount": "15 / side"
+          "amount": "15 / side",
+          "frameUrl": "assets/frames/cnt_fbbe823b804ffcc99057b33b4582_11.webp"
         },
         {
           "name": "Back Lunge + Forward Toe Tap",
-          "amount": "15 / side"
+          "amount": "15 / side",
+          "frameUrl": "assets/frames/cnt_fbbe823b804ffcc99057b33b4582_14.webp"
         }
       ],
       "captionQuote": "3 sets | 15 reps (Each side)",
@@ -419,19 +433,23 @@
       "moves": [
         {
           "name": "Squat Raises",
-          "amount": "x10"
+          "amount": "x10",
+          "frameUrl": "assets/frames/cnt_015c069b667f5191f3f96bd1c45d_3.webp"
         },
         {
           "name": "Elevated Reverse Lunge to Squat",
-          "amount": "x10"
+          "amount": "x10",
+          "frameUrl": "assets/frames/cnt_015c069b667f5191f3f96bd1c45d_5.webp"
         },
         {
           "name": "Goblet Squats",
-          "amount": "x10"
+          "amount": "x10",
+          "frameUrl": "assets/frames/cnt_015c069b667f5191f3f96bd1c45d_7.webp"
         },
         {
           "name": "RDLs to Squat",
-          "amount": "x10"
+          "amount": "x10",
+          "frameUrl": "assets/frames/cnt_015c069b667f5191f3f96bd1c45d_9.webp"
         }
       ],
       "captionQuote": "You're short on time but still want an effective Legwork? This is your go-to workout",
@@ -469,19 +487,23 @@
       "moves": [
         {
           "name": "Overhead Knee to Elbow",
-          "amount": "x10"
+          "amount": "x10",
+          "frameUrl": "assets/frames/cnt_b18762715a33b673768310253963_3.webp"
         },
         {
           "name": "Around the World",
-          "amount": "x10"
+          "amount": "x10",
+          "frameUrl": "assets/frames/cnt_b18762715a33b673768310253963_5.webp"
         },
         {
           "name": "Halos",
-          "amount": "x10"
+          "amount": "x10",
+          "frameUrl": "assets/frames/cnt_b18762715a33b673768310253963_7.webp"
         },
         {
           "name": "Overhead March",
-          "amount": "x10"
+          "amount": "x10",
+          "frameUrl": "assets/frames/cnt_b18762715a33b673768310253963_6.webp"
         }
       ],
       "captionQuote": "Complete 3 rounds. We’re using 15lb dumbbells here",
@@ -519,19 +541,23 @@
       "moves": [
         {
           "name": "Halos",
-          "amount": "x10"
+          "amount": "x10",
+          "frameUrl": "assets/frames/cnt_9256a7babc5d975e5862917d7138_8.webp"
         },
         {
           "name": "Overhead Knee to Elbow",
-          "amount": "x10 / side"
+          "amount": "x10 / side",
+          "frameUrl": "assets/frames/cnt_9256a7babc5d975e5862917d7138_10.webp"
         },
         {
           "name": "Dumbbell Snatches",
-          "amount": "x10 / side"
+          "amount": "x10 / side",
+          "frameUrl": "assets/frames/cnt_9256a7babc5d975e5862917d7138_12.webp"
         },
         {
           "name": "Thrusters",
-          "amount": "x10"
+          "amount": "x10",
+          "frameUrl": "assets/frames/cnt_9256a7babc5d975e5862917d7138_13.webp"
         }
       ],
       "captionQuote": "All you need is a pair of dumbbells!",
@@ -569,11 +595,13 @@
       "moves": [
         {
           "name": "Knees to Chest (slow)",
-          "amount": "10"
+          "amount": "10",
+          "frameUrl": "assets/frames/cnt_9b2dbe571d3cce1568597aa102de_1.webp"
         },
         {
           "name": "Knees to Chest (fast)",
-          "amount": "20"
+          "amount": "20",
+          "frameUrl": "assets/frames/cnt_9b2dbe571d3cce1568597aa102de_2.webp"
         }
       ],
       "captionQuote": "ONE move. Two wins. 5 minutes. Zero equipment.",

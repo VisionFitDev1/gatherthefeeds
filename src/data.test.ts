@@ -68,7 +68,7 @@ describe('formatCount & frameForMove', () => {
 
   it('falls back to plan thumbnail when frameUrl is missing', () => {
     const plan = PLANS[0]
-    assert.ok(frameForMove(plan, 0).startsWith('https://social-catalog-static.oriane.xyz/'))
+    assert.ok(frameForMove(plan, 0).startsWith('assets/frames/'))
     const noFrame = { ...plan, moves: [{ name: 'Test', amount: 'x10' }] }
     assert.equal(frameForMove(noFrame, 0), plan.thumb)
   })

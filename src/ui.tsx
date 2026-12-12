@@ -71,8 +71,8 @@ export function SafeArea({
     <div
       className={`flex h-full w-full flex-col overflow-hidden bg-[var(--bg-primary)] text-[var(--label-primary)] ${className}`}
       style={{
-        paddingTop: 'env(safe-area-inset-top, 0px)',
-        paddingBottom: 'env(safe-area-inset-bottom, 0px)',
+        paddingTop: 'max(28px, env(safe-area-inset-top, 0px))',
+        paddingBottom: 'max(8px, env(safe-area-inset-bottom, 0px))',
       }}
     >
       {children}
@@ -221,7 +221,7 @@ export function OptionRow({
       type="button"
       onClick={onClick}
       aria-pressed={selected}
-      className={`flex h-[76px] w-full items-center gap-3.5 rounded-[var(--r-row)] bg-[var(--bg-secondary)] px-4 text-left transition active:scale-[0.99] ${
+      className={`flex min-h-[76px] w-full items-center gap-3.5 rounded-[var(--r-row)] bg-[var(--bg-secondary)] px-4 py-3 text-left transition active:scale-[0.99] ${
         selected ? 'ring-2 ring-[var(--accent)]' : 'ring-1 ring-white/5'
       }`}
     >
@@ -229,8 +229,8 @@ export function OptionRow({
         {icon}
       </span>
       <span className="min-w-0 flex-1">
-        <span className="t-headline block truncate text-[var(--label-primary)]">{title}</span>
-        <span className="t-footnote block truncate text-[var(--label-secondary)]">{subtitle}</span>
+        <span className="t-headline block leading-snug text-[var(--label-primary)]">{title}</span>
+        <span className="t-footnote mt-0.5 block leading-snug text-[var(--label-secondary)]">{subtitle}</span>
       </span>
       {selected ? (
         <LimeCheck size={24} />

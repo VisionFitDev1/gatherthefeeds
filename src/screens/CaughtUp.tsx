@@ -17,7 +17,7 @@ export default function CaughtUp() {
             Start {first.title}
           </PrimaryButton>
         ) : (
-          <GhostButton onClick={() => nav('/')} className="w-full">
+          <GhostButton onClick={() => nav('/setup')} className="w-full">
             Change time or equipment
           </GhostButton>
         )

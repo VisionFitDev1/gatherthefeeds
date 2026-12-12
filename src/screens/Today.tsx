@@ -35,7 +35,7 @@ export default function Today() {
               {i + 1} of {feed.length}
             </p>
           </div>
-          <button onClick={() => nav('/')} className="text-right text-[13px] font-semibold text-mute hover:text-white">
+          <button onClick={() => nav('/setup')} className="text-right text-[13px] font-semibold text-mute hover:text-white">
             {prefs.minutes === 45 ? '45+ min' : `≤ ${prefs.minutes} min`} · {prefs.kit.join(', ')} ✎
           </button>
         </div>

@@ -127,7 +127,8 @@ function extractAmountAndName(line) {
   let m = cleaned.match(/^(\d+)\s*[x×]\s*(\d+(?:[-–]\d+)?)\s+(.+)$/i)
   if (m) {
     const name = m[3].replace(/^[-–—:]\s*/, '').trim()
-    if (name.length >= 3 && name.length <= 60) {
+    const isQualifierOnly = /^(?:reps?|each(?:\s+side)?|per\s+side|sides?|sets?|rounds?|sec(?:onds?)?|min(?:utes?)?)$/i.test(name)
+    if (!isQualifierOnly && name.length >= 3 && name.length <= 60) {
       return { name, amount: `x${m[2]}` }
     }
   }

@@ -110,6 +110,18 @@ function createInitialSession(plan: Plan): WorkoutSession {
   }
 }
 
+function durationForPhase(plan: Plan | undefined, phase: WorkoutPhase, moveIndex: number): number {
+  if (!plan) return 0
+  if (phase === 'getReady') return 3000
+  if (phase === 'move') {
+    const target = parseTarget(plan.moves[moveIndex]?.amount)
+    return target.type === 'timed' ? target.seconds * 1000 : 0
+  }
+  if (phase === 'rest') return 30_000
+  if (phase === 'roundComplete') return 45_000
+  return 0
+}
+
 export default function Workout() {
   const { id } = useParams()
   const plan = getPlan(id)
@@ -147,9 +159,20 @@ export default function Workout() {
   }, [moveKey])
 
   // rAF-driven phase countdown (ms remaining) + elapsed workout timer
-  const [phaseDurationMs, setPhaseDurationMs] = useState(3000)
-  const [phaseRemainingMs, setPhaseRemainingMs] = useState(3000)
+  const initialDur = session ? durationForPhase(plan, session.phase === 'paused' ? (session.previousPhase ?? 'move') : session.phase, session.moveIndex) : 0
+  const [phaseDurationMs, setPhaseDurationMs] = useState(initialDur)
+  const [phaseRemainingMs, setPhaseRemainingMs] = useState(initialDur)
   const lastFrameRef = useRef<number | null>(null)
+
+  const transitionTo = useCallback(
+    (next: WorkoutSession) => {
+      const dur = durationForPhase(plan, next.phase, next.moveIndex)
+      setLocalSession(next)
+      setPhaseDurationMs(dur)
+      setPhaseRemainingMs(dur)
+    },
+    [plan],
+  )
 
   const finishWorkout = useCallback(
     (s: WorkoutSession, completedRoundsOverride?: number) => {
@@ -186,7 +209,7 @@ export default function Workout() {
 
       // Per-side: run Left, then Right
       if (target.type === 'reps' && target.perSide && s.side === 'L') {
-        setLocalSession({
+        transitionTo({
           ...s,
           side: 'R',
           lastWeightKg: nextWeight,
@@ -201,7 +224,7 @@ export default function Workout() {
           finishWorkout({ ...s, log: nextLog, lastWeightKg: nextWeight }, plan.rounds)
           return
         }
-        setLocalSession({
+        transitionTo({
           ...s,
           phase: 'roundComplete',
           lastWeightKg: nextWeight,
@@ -215,7 +238,7 @@ export default function Workout() {
       if (isNoRestTimed) {
         const nextIdx = s.moveIndex + 1
         const nextTarget = parseTarget(plan.moves[nextIdx]?.amount)
-        setLocalSession({
+        transitionTo({
           ...s,
           phase: 'move',
           moveIndex: nextIdx,
@@ -226,14 +249,14 @@ export default function Workout() {
         return
       }
 
-      setLocalSession({
+      transitionTo({
         ...s,
         phase: 'rest',
         lastWeightKg: nextWeight,
         log: nextLog,
       })
     },
-    [plan, finishWorkout],
+    [plan, finishWorkout, transitionTo],
   )
 
   const goToNextMoveFromRest = useCallback(
@@ -245,25 +268,25 @@ export default function Workout() {
           finishWorkout(s, plan.rounds)
           return
         }
-        setLocalSession({ ...s, phase: 'roundComplete' })
+        transitionTo({ ...s, phase: 'roundComplete' })
         return
       }
       const nextTarget = parseTarget(plan.moves[nextIdx]?.amount)
-      setLocalSession({
+      transitionTo({
         ...s,
         phase: 'move',
         moveIndex: nextIdx,
         side: nextTarget.type === 'reps' && nextTarget.perSide ? 'L' : undefined,
       })
     },
-    [plan, finishWorkout],
+    [plan, finishWorkout, transitionTo],
   )
 
   const startNextRound = useCallback(
     (s: WorkoutSession) => {
       if (!plan) return
       const firstTarget = parseTarget(plan.moves[0]?.amount)
-      setLocalSession({
+      transitionTo({
         ...s,
         phase: 'move',
         round: s.round + 1,
@@ -271,42 +294,13 @@ export default function Workout() {
         side: firstTarget.type === 'reps' && firstTarget.perSide ? 'L' : undefined,
       })
     },
-    [plan],
+    [plan, transitionTo],
   )
 
-  // Initialize phase timer when phase or move changes (not when resuming from pause)
-  const prevPhaseRef = useRef<WorkoutPhase | null>(null)
-  useEffect(() => {
-    if (!session || !currentMove) return
-    const prev = prevPhaseRef.current
-    prevPhaseRef.current = session.phase
-
-    if (session.phase === 'paused' || prev === 'paused') return
-
-    if (session.phase === 'getReady') {
-      setPhaseDurationMs(3000)
-      setPhaseRemainingMs(3000)
-    } else if (session.phase === 'move') {
-      const target = parseTarget(currentMove.amount)
-      if (target.type === 'timed') {
-        setPhaseDurationMs(target.seconds * 1000)
-        setPhaseRemainingMs(target.seconds * 1000)
-      } else {
-        setPhaseDurationMs(0)
-        setPhaseRemainingMs(0)
-      }
-    } else if (session.phase === 'rest') {
-      setPhaseDurationMs(30_000)
-      setPhaseRemainingMs(30_000)
-    } else if (session.phase === 'roundComplete') {
-      setPhaseDurationMs(45_000)
-      setPhaseRemainingMs(45_000)
-    }
-  }, [session?.phase, session?.moveIndex, session?.round, currentMove, session])
-
   // Unified requestAnimationFrame loop for elapsed time and active countdowns
+  const sessionPhase = session?.phase
   useEffect(() => {
-    if (!session || session.phase === 'paused' || session.phase === 'done') {
+    if (!sessionPhase || sessionPhase === 'paused' || sessionPhase === 'done') {
       lastFrameRef.current = null
       return
     }
@@ -319,15 +313,15 @@ export default function Workout() {
       const dt = Math.min(250, now - lastFrameRef.current)
       lastFrameRef.current = now
 
-      if (session.phase !== 'getReady') {
+      if (sessionPhase !== 'getReady') {
         setLocalSession((prev) => (prev && prev.phase !== 'paused' ? { ...prev, elapsedMs: prev.elapsedMs + dt } : prev))
       }
 
       if (
-        session.phase === 'getReady' ||
-        session.phase === 'rest' ||
-        session.phase === 'roundComplete' ||
-        (session.phase === 'move' && playerKind === 'timed')
+        sessionPhase === 'getReady' ||
+        sessionPhase === 'rest' ||
+        sessionPhase === 'roundComplete' ||
+        (sessionPhase === 'move' && playerKind === 'timed')
       ) {
         setPhaseRemainingMs((rem) => Math.max(0, rem - dt))
       }
@@ -337,7 +331,7 @@ export default function Workout() {
 
     rafId = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(rafId)
-  }, [session?.phase, playerKind, session])
+  }, [sessionPhase, playerKind])
 
   // Auto-advance when phase countdown hits 0
   useEffect(() => {
@@ -345,7 +339,7 @@ export default function Workout() {
     if (phaseRemainingMs > 0) return
 
     if (session.phase === 'getReady') {
-      setLocalSession({ ...session, phase: 'move' })
+      transitionTo({ ...session, phase: 'move' })
     } else if (session.phase === 'move' && playerKind === 'timed') {
       const target = parseTarget(currentMove.amount)
       const seconds = target.type === 'timed' ? target.seconds : 20
@@ -365,6 +359,7 @@ export default function Workout() {
     session,
     currentMove,
     playerKind,
+    transitionTo,
     advanceAfterMove,
     goToNextMoveFromRest,
     startNextRound,
@@ -487,7 +482,7 @@ export default function Workout() {
             )}
 
             <div className="mt-4">
-              <GlassButton onClick={() => setLocalSession({ ...session, phase: 'move' })}>
+              <GlassButton onClick={() => transitionTo({ ...session, phase: 'move' })}>
                 Start now
               </GlassButton>
             </div>

@@ -5,6 +5,7 @@ import {
   PLANS,
   PLATFORM_LABEL,
   WHERE_SHORT_KIT,
+  equipmentAllowed,
   formatCount,
   planSummaryLine,
   type Plan,
@@ -20,13 +21,21 @@ import {
 } from '../ui'
 
 export default function Today() {
-  const { answers, matchResult, todayPlan, setActivePlanId, setSession, todayDone } = useStore()
+  const { answers, excludedCreators, matchResult, todayPlan, setActivePlanId, setSession, todayDone } = useStore()
   const nav = useNavigate()
   const [swapOpen, setSwapOpen] = useState(false)
 
   const matches = matchResult.plans
   const others = matches.filter((p) => p.id !== todayPlan.id)
-  const swapChoices: Plan[] = others.length > 0 ? others : PLANS.filter((p) => p.id !== todayPlan.id).slice(0, 4)
+  const swapChoices: Plan[] =
+    others.length > 0
+      ? others
+      : PLANS.filter(
+          (p) =>
+            p.id !== todayPlan.id &&
+            equipmentAllowed(p, answers.where) &&
+            !excludedCreators.includes(p.creatorHandle),
+        ).slice(0, 4)
 
   const startWorkout = (plan: Plan) => {
     setSession(null)

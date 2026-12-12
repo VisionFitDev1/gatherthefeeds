@@ -60,16 +60,19 @@ export default function MoveCarousel({ plan, currentIndex, round }: MoveCarousel
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if ((e.target as HTMLElement).closest('a')) return
     pointerRef.current = { id: e.pointerId, startX: e.clientX, moved: false }
-    setDragging(true)
     setDragX(0)
-    e.currentTarget.setPointerCapture(e.pointerId)
   }
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     const p = pointerRef.current
     if (!p || p.id !== e.pointerId) return
     const dx = e.clientX - p.startX
-    if (Math.abs(dx) > 6) p.moved = true
+    if (!p.moved && Math.abs(dx) > 6) {
+      p.moved = true
+      setDragging(true)
+      e.currentTarget.setPointerCapture(e.pointerId)
+    }
+    if (!p.moved) return
     // Apply gentle resistance past the first/last move
     const atStart = displayedIndex === 0 && dx > 0
     const atEnd = displayedIndex === moves.length - 1 && dx < 0

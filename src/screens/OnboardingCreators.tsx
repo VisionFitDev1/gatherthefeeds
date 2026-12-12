@@ -52,7 +52,7 @@ export default function OnboardingCreators() {
                 </div>
 
                 <div className="px-3 pb-3.5">
-                  <div className="-mt-7 mb-2 h-[56px] w-[56px] overflow-hidden rounded-full border-2 border-[var(--bg-secondary)] bg-[var(--bg-tertiary)]">
+                  <div className="relative z-10 -mt-7 mb-2 h-[56px] w-[56px] overflow-hidden rounded-full border-2 border-[var(--bg-secondary)] bg-[var(--bg-tertiary)]">
                     <FallbackImg
                       src={c.avatarUrl}
                       fallbackSrc={c.avatarFallback}

@@ -21,7 +21,7 @@ function Home() {
 
 function Phone() {
   return (
-    <div className="h-full w-full overflow-hidden bg-[var(--bg-primary)] sm:relative sm:h-[874px] sm:max-h-[calc(100vh-36px)] sm:w-[402px] sm:rounded-[52px] sm:shadow-[0_0_0_10px_#1c1c1e,0_0_0_12px_#3a3a3c,0_40px_80px_rgba(0,0,0,.65)]">
+    <div className="h-full w-full overflow-hidden bg-[var(--bg-primary)] sm:relative sm:h-[min(874px,calc(100vh-36px))] sm:w-auto sm:max-w-[402px] sm:aspect-[402/874] sm:rounded-[52px] sm:shadow-[0_0_0_10px_#1c1c1e,0_0_0_12px_#3a3a3c,0_40px_80px_rgba(0,0,0,.65)]">
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/onboarding/focus" element={<OnboardingFocus />} />

@@ -118,7 +118,7 @@ export default function PlanDetail() {
           )}
         </div>
 
-        <div className="-mt-3 px-5">
+        <div className="relative z-10 -mt-3 px-5">
           <div className="flex items-center gap-2">
             <div className="h-6 w-6 overflow-hidden rounded-full bg-[var(--bg-tertiary)]">
               <FallbackImg

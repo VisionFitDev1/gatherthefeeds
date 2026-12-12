@@ -90,7 +90,11 @@ export default function Today() {
           tabIndex={0}
           onClick={() => nav(`/plan/${todayPlan.id}`)}
           onKeyDown={(e) => {
-            if (e.key === 'Enter' || e.key === ' ') nav(`/plan/${todayPlan.id}`)
+            if (e.target !== e.currentTarget) return
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault()
+              nav(`/plan/${todayPlan.id}`)
+            }
           }}
           className="relative mt-4 h-[488px] w-full cursor-pointer overflow-hidden rounded-[var(--r-hero)] bg-[var(--bg-secondary)] ring-1 ring-white/10"
         >

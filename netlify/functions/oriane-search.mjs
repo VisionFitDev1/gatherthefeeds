@@ -167,7 +167,10 @@ function extractAmountAndName(line) {
 }
 
 function parseRounds(text) {
-  const m = text.match(/(\d+)\s*(?:[-–]\s*\d+\s*)?(?:rounds?|circuits?|sets?)/i)
+  const m =
+    text.match(/(\d+)\s*(?:[-–]\s*\d+\s*)?(?:rounds?|circuits?|sets?)/i) ||
+    text.match(/(?:repeat|do)\s+(\d+)\s*[x×]/i) ||
+    text.match(/(\d+)\s*[x×]\s*(?:through|total)\b/i)
   if (m) {
     const n = Number(m[1])
     if (n >= 1 && n <= 6) return n

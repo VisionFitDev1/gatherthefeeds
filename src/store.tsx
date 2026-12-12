@@ -168,6 +168,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     addLivePlans: (incoming) =>
       setLivePlans((prev) => {
         const pinnedIds = new Set<string>()
+        for (const p of incoming) pinnedIds.add(p.id)
         if (activePlanId) pinnedIds.add(activePlanId)
         if (session?.planId) pinnedIds.add(session.planId)
         if (lastDone?.planId) pinnedIds.add(lastDone.planId)

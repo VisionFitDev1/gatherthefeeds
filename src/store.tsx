@@ -99,7 +99,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useStored<WorkoutSession | null>('ff.v9.session', null)
   const [history, setHistory] = useStored<CompletedSession[]>('ff.v9.history', [])
   const [lastDone, setLastDone] = useStored<CompletedSession | null>('ff.v9.lastDone', null)
-  const [todayDone, setTodayDone] = useStored<boolean>('ff.v9.todayDone', false)
+
+  const todayDone = useMemo(() => {
+    const todayStr = new Date().toDateString()
+    return history.some((entry) => new Date(entry.completedAt).toDateString() === todayStr)
+  }, [history])
 
   const matchResult = useMemo(() => {
     if (excludedCreators.length === 0) return matchPlans(answers, PLANS)
@@ -139,7 +143,6 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     recordCompletion: (entry) => {
       setHistory((prev) => [entry, ...prev])
       setLastDone(entry)
-      setTodayDone(true)
       setSession(null)
     },
     lastDone,
@@ -154,7 +157,6 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       setSession(null)
       setHistory([])
       setLastDone(null)
-      setTodayDone(false)
     },
   }
 

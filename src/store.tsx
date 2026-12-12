@@ -3,6 +3,7 @@ import {
   DEFAULT_ANSWERS,
   PLANS,
   creatorsForOnboarding,
+  equipmentAllowed,
   matchPlans,
   type Answers,
   type MatchResult,
@@ -108,7 +109,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const matchResult = useMemo(() => {
     if (excludedCreators.length === 0) return matchPlans(answers, PLANS)
     const eligible = PLANS.filter((p) => !excludedCreators.includes(p.creatorHandle))
-    return matchPlans(answers, eligible.length > 0 ? eligible : PLANS)
+    const hasEquipmentMatch = eligible.some((p) => equipmentAllowed(p, answers.where))
+    return matchPlans(answers, hasEquipmentMatch ? eligible : PLANS)
   }, [answers, excludedCreators])
 
   const todayPlan = useMemo(() => {

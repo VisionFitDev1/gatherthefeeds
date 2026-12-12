@@ -19,6 +19,7 @@ export interface Move {
   name: string
   amount: string
   frame?: string
+  t?: number
 }
 
 export interface Plan extends Post {
@@ -103,4 +104,9 @@ export function repLabel(m: Move) {
   const n = m.amount.match(/(\d+(?:[–-]\d+)?)/)
   const side = /side/i.test(m.amount) ? ' / side' : ''
   return { big: n ? n[1] : m.amount, unit: `reps${side}` }
+}
+
+export function watchUrl(post: Post, m: Move): string {
+  const yt = post.url.match(/youtube\.com\/shorts\/([\w-]+)/)
+  return yt && m.t ? `https://www.youtube.com/watch?v=${yt[1]}&t=${m.t}s` : post.url
 }

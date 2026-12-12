@@ -271,13 +271,13 @@
      "name": "Flat Dumbbell Press",
      "amount": "10–15",
      "frame": "assets/frames/cnt_b01e21e2c1f14ea92cf7c1d068dd_2.webp",
-     "t": 5
+     "t": 17
     },
     {
      "name": "Reverse-Grip Dumbbell Press",
      "amount": "10–15",
      "frame": "assets/frames/cnt_b01e21e2c1f14ea92cf7c1d068dd_2.webp",
-     "t": 5
+     "t": 29
     },
     {
      "name": "Flat Dumbbell Fly",

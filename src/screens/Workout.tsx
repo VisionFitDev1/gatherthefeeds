@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Navigate, useNavigate, useParams } from 'react-router-dom'
 import { getPlan, moveSeconds, repLabel } from '../data'
 import { useStore } from '../store'
-import { Avatar, GhostButton, PrimaryButton } from '../ui'
+import { Avatar, Badge, GhostButton, PrimaryButton, Thumb } from '../ui'
 
 const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
 
@@ -79,13 +79,31 @@ export default function Workout() {
         </div>
       </div>
 
-      <button onClick={secs === null ? advance : undefined} className="flex flex-1 shrink-0 flex-col items-center justify-center px-6 py-4 text-center">
+      <a
+        href={plan.url}
+        target="_blank"
+        rel="noreferrer"
+        className="relative mx-5 mt-4 block h-[200px] shrink-0 overflow-hidden rounded-[22px] bg-card"
+      >
+        <Thumb post={plan} className="h-full w-full" style={{ objectPosition: 'center 30%' }} />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+        <div className="absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full bg-black/65 py-1 pl-1 pr-2.5 backdrop-blur">
+          <Avatar post={plan} size={24} />
+          <span className="text-[13px] font-bold">@{plan.creatorHandle}</span>
+          <Badge platform={plan.platform} />
+        </div>
+        <span className="absolute right-3 top-3 rounded-full bg-black/65 px-2.5 py-1 text-[11px] font-bold backdrop-blur">
+          ▶ Watch move
+        </span>
+      </a>
+
+      <button onClick={secs === null ? advance : undefined} className="flex flex-1 shrink-0 flex-col items-start justify-start px-5 pb-3 pt-5 text-left">
         <p className="text-[13px] font-bold tracking-[.12em] text-mute">
           MOVE {cur.i + 1} OF {plan.moves.length}
         </p>
-        <h1 className="mt-3 text-[30px] font-extrabold leading-tight">{cur.m.name}</h1>
+        <h1 className="mt-1.5 text-[28px] font-extrabold leading-tight">{cur.m.name}</h1>
         {secs !== null && left !== null ? (
-          <div className="relative mt-6 h-[200px] w-[200px]">
+          <div className="relative mt-3 h-[130px] w-[130px]">
             <svg viewBox="0 0 100 100" className="h-full w-full -rotate-90">
               <circle cx="50" cy="50" r="45" fill="none" stroke="#232327" strokeWidth="6" />
               <circle
@@ -102,15 +120,17 @@ export default function Workout() {
               />
             </svg>
             <div className="absolute inset-0 flex flex-col items-center justify-center">
-              <span className="text-[72px] font-extrabold leading-none text-lime">{left}</span>
-              <span className="text-[15px] font-semibold text-mute">{paused ? 'paused' : 'seconds'}</span>
+              <span className="text-[48px] font-extrabold leading-none text-lime">{left}</span>
+              <span className="text-[13px] font-semibold text-mute">{paused ? 'paused' : 'seconds'}</span>
             </div>
           </div>
         ) : (
           <>
-            <p className="mt-4 text-[120px] font-extrabold leading-none text-lime">{label.big}</p>
-            <p className="text-[18px] font-semibold text-soft">{label.unit}</p>
-            <p className="mt-3 text-[13px] text-mute">Tap anywhere when you’re done</p>
+            <p className="mt-1 flex items-end gap-2">
+              <span className="text-[96px] font-extrabold leading-none text-lime">{label.big}</span>
+              <span className="pb-3 text-[20px] font-semibold text-soft">{label.unit}</span>
+            </p>
+            <p className="mt-1 text-[13px] text-mute">Tap here when you’re done</p>
           </>
         )}
       </button>
@@ -118,7 +138,7 @@ export default function Workout() {
       <div className="mx-5 flex items-center gap-3 rounded-2xl bg-card p-3.5">
         {next ? (
           <>
-            <span className="text-[12px] font-bold tracking-[.1em] text-mute">NEXT</span>
+            <span className="text-[12px] font-bold tracking-[.1em] text-mute">UP NEXT</span>
             <span className="flex-1 truncate text-[15px] font-semibold">
               {next.r !== cur.r ? `Round ${next.r + 1}: ` : ''}
               {next.m.name}

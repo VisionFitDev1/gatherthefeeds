@@ -133,8 +133,12 @@ function extractAmountAndName(line) {
     }
   }
 
-  // Pattern 2: "Squat x10", "Squat 3x12", "Squat 10-12 reps", "Plank 45s", "Row x10/side", "Lunge 10 each side"
-  m = cleaned.match(
+  // Pattern 2: "Squat x10", "Squat 3x12", "Squat 10-12 reps", "Plank 45s", "Plank hold (30sec)", "Row x10/side"
+  const normalizedForAmount = cleaned.replace(
+    /\s*\(([^()]+)\)\s*$/,
+    (_, inner) => ` ${inner.trim()}`,
+  )
+  m = normalizedForAmount.match(
     /^(.+?)\s*[-–—:,]?\s*(?:(\d+)\s*[x×]\s*)?(\d+(?:[-–]\d+)?\s*(?:sec(?:onds?)?|s\b|reps?\b|\/\s*side\b|each(?:\s+side)?\b|per\s+side\b)|[x×]\s*\d+(?:[-–]\d+)?(?:\s*(?:\/\s*side\b|each(?:\s+side)?\b|per\s+side\b))?)$/i,
   )
   if (m) {

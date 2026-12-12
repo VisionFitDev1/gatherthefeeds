@@ -135,7 +135,7 @@ export default function Workout() {
 
       <div className="flex gap-3 px-5 pb-6 pt-3">
         {secs !== null && (
-          <GhostButton onClick={() => setPaused(!paused)} className="w-[110px] shrink-0">
+          <GhostButton onClick={() => setPaused(!paused)} className="w-[130px] shrink-0 whitespace-nowrap">
             {paused ? '▶ Resume' : '❚❚ Pause'}
           </GhostButton>
         )}

@@ -38,7 +38,7 @@ export default function PlanDetail() {
         </div>
         <WatchLink post={plan} className="absolute bottom-5 right-4" />
       </div>
-      <div className="-mt-4 px-5">
+      <div className="relative -mt-2 px-5">
         <h1 className="text-[26px] font-extrabold leading-tight">{plan.title}</h1>
         <div className="mt-2.5">
           <CreatorMeta post={plan} prefix="by " />

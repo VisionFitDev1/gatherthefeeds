@@ -7,7 +7,7 @@ export default function Today() {
   const { feed, saved, toggleSaved, prefs, onboarded } = useStore()
   const nav = useNavigate()
   const [params, setParams] = useSearchParams()
-  const i = Math.min(Math.max(0, Number(params.get('i')) || 0), Math.max(0, feed.length - 1))
+  const i = Math.min(Math.max(0, Math.floor(Number(params.get('i'))) || 0), Math.max(0, feed.length - 1))
   const setI = (n: number) => setParams({ i: String(n) }, { replace: true })
   if (!onboarded) return <Navigate to="/" replace />
   if (!feed.length) return <Navigate to="/caught-up" replace />

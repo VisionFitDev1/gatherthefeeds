@@ -152,7 +152,7 @@ export function parseTarget(amount: string | undefined | null): Target {
   }
 
   const repMatch = clean.match(/(\d+)/)
-  const perSide = /\/\s*side\b|\bper\s*side\b/i.test(clean)
+  const perSide = /\/\s*side\b|\bper\s*side\b|\beach(?:\s+side)?\b/i.test(clean)
   if (repMatch) {
     return { type: 'reps', reps: Number(repMatch[1]), perSide }
   }

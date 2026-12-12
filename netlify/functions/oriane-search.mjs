@@ -128,9 +128,9 @@ function extractAmountAndName(line) {
     }
   }
 
-  // Pattern 2: "Squat x10", "Squat 3x12", "Squat 10-12 reps", "Plank 45s", "Row 40 sec"
+  // Pattern 2: "Squat x10", "Squat 3x12", "Squat 10-12 reps", "Plank 45s", "Row x10/side", "Lunge 10 each side"
   m = cleaned.match(
-    /^(.+?)\s*[-–—:,]?\s*(?:(\d+)\s*[x×]\s*)?(\d+(?:[-–]\d+)?\s*(?:sec(?:onds?)?|s\b|reps?\b|each(?:\s+side)?|per\s+side)|[x×]\s*\d+(?:[-–]\d+)?(?:\s*(?:each|per\s+side))?)$/i,
+    /^(.+?)\s*[-–—:,]?\s*(?:(\d+)\s*[x×]\s*)?(\d+(?:[-–]\d+)?\s*(?:sec(?:onds?)?|s\b|reps?\b|\/\s*side\b|each(?:\s+side)?\b|per\s+side\b)|[x×]\s*\d+(?:[-–]\d+)?(?:\s*(?:\/\s*side\b|each(?:\s+side)?\b|per\s+side\b))?)$/i,
   )
   if (m) {
     const name = m[1].replace(/[-–—:,]\s*$/, '').trim()
@@ -139,6 +139,9 @@ function extractAmountAndName(line) {
       amount = amount.replace(/\s*sec(?:onds?)?$/i, 's')
     } else if (/^\d+\s*s$/i.test(amount)) {
       amount = amount.replace(/\s*s$/i, 's')
+    } else if (/(?:\/\s*side|each(?:\s+side)?|per\s+side)\b/i.test(amount)) {
+      const numMatch = amount.match(/(\d+(?:[-–]\d+)?)/)
+      if (numMatch) amount = `x${numMatch[1]}/side`
     }
     if (name.length >= 3 && name.length <= 60) {
       return { name, amount }

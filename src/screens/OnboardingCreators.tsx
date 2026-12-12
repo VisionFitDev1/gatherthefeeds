@@ -1,17 +1,17 @@
 import { useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { PLANS, formatCount, matchPlans } from '../data'
+import { formatCount, matchPlans } from '../data'
 import { creatorsForOnboarding, useStore } from '../store'
 import { FallbackImg, LimeCheck, PrimaryButton, SafeArea } from '../ui'
 
 export default function OnboardingCreators() {
-  const { answers, excludedCreators, toggleCreator, setOnboarded, setActivePlanId } = useStore()
+  const { answers, catalogPlans, excludedCreators, toggleCreator, setOnboarded, setActivePlanId } = useStore()
   const nav = useNavigate()
 
   const creators = useMemo(() => {
-    const base = matchPlans(answers, PLANS).plans
-    return creatorsForOnboarding(base, PLANS)
-  }, [answers])
+    const base = matchPlans(answers, catalogPlans).plans
+    return creatorsForOnboarding(base, catalogPlans)
+  }, [answers, catalogPlans])
 
   const finish = () => {
     setActivePlanId(null)

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
   FOCUS_LABEL,
@@ -7,7 +7,9 @@ import {
   WHERE_LABEL,
   formatCount,
   matchPlans,
+  type Plan,
 } from '../data'
+import { searchOrianeWorkouts } from '../oriane'
 import { useStore } from '../store'
 import { FallbackImg, SafeArea, StatusRow, type RowStatus } from '../ui'
 
@@ -18,32 +20,77 @@ const COLS = [
 ]
 
 export default function OnboardingFinding() {
-  const { answers, resetExcludedCreators } = useStore()
+  const { answers, resetExcludedCreators, setOnboardingLivePlans, addLivePlans } = useStore()
   const nav = useNavigate()
   const [stage, setStage] = useState(0)
+  const [livePlans, setLivePlans] = useState<Plan[]>([])
+  const [liveScanned, setLiveScanned] = useState<number | null>(null)
+  const [searchDone, setSearchDone] = useState(false)
 
-  const result = matchPlans(answers, PLANS)
+  const combinedCatalog = useMemo(() => {
+    if (livePlans.length === 0) return PLANS
+    const curatedIds = new Set(PLANS.map((p) => p.id))
+    const freshLive = livePlans.filter((p) => !curatedIds.has(p.id))
+    return [...freshLive, ...PLANS]
+  }, [livePlans])
+
+  const result = useMemo(() => matchPlans(answers, combinedCatalog), [answers, combinedCatalog])
   const matched = result.plans
-  const found = stage >= 3
+  const found = stage >= 3 && searchDone
 
   useEffect(() => {
     resetExcludedCreators()
-    const t1 = window.setTimeout(() => setStage(1), 700)
-    const t2 = window.setTimeout(() => setStage(2), 1400)
-    const t3 = window.setTimeout(() => setStage(3), 2100)
-    const t4 = window.setTimeout(() => nav('/onboarding/creators', { replace: true }), 4200)
+    setOnboardingLivePlans([])
+
+    const controller = new AbortController()
+    const timeoutId = window.setTimeout(() => controller.abort(), 6500)
+
+    const t1 = window.setTimeout(() => setStage(1), 650)
+    const t2 = window.setTimeout(() => setStage(2), 1300)
+    const t3 = window.setTimeout(() => setStage(3), 1950)
+
+    searchOrianeWorkouts({
+      focus: answers.focus,
+      where: answers.where,
+      limit: 15,
+      signal: controller.signal,
+    })
+      .then((res) => {
+        setLiveScanned(res.totalMatches || null)
+        if (res.plans.length > 0) {
+          setLivePlans(res.plans)
+          setOnboardingLivePlans(res.plans)
+          addLivePlans(res.plans)
+        }
+      })
+      .catch(() => {
+        // Fallback silently to the curated catalog if Oriane is unreachable or times out
+      })
+      .finally(() => {
+        window.clearTimeout(timeoutId)
+        setSearchDone(true)
+      })
+
     return () => {
+      controller.abort()
+      window.clearTimeout(timeoutId)
       window.clearTimeout(t1)
       window.clearTimeout(t2)
       window.clearTimeout(t3)
-      window.clearTimeout(t4)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
+  useEffect(() => {
+    if (!found) return
+    const t = window.setTimeout(() => nav('/onboarding/creators', { replace: true }), 1800)
+    return () => window.clearTimeout(t)
+  }, [found, nav])
+
   const statusFor = (idx: number): RowStatus => {
-    if (stage > idx) return 'done'
-    if (stage === idx) return 'running'
+    if (idx === 0) return stage > 0 && searchDone ? 'done' : 'running'
+    if (stage > idx && searchDone) return 'done'
+    if (stage === idx || (idx === 2 && stage >= 2 && !searchDone)) return 'running'
     return 'waiting'
   }
 
@@ -53,6 +100,10 @@ export default function OnboardingFinding() {
       : answers.where === 'home-db'
         ? 'with dumbbells'
         : 'in a gym'
+
+  const scannedLabel = liveScanned
+    ? `Scanned ${formatCount(liveScanned)} live Oriane videos`
+    : `Searching Oriane (${SCANNED}+ creator workouts)`
 
   return (
     <SafeArea className="relative">
@@ -96,18 +147,18 @@ export default function OnboardingFinding() {
         <div className="mt-5 space-y-2.5">
           <StatusRow
             status={statusFor(0)}
-            label={`Scanned ${SCANNED} creator workouts`}
+            label={scannedLabel}
             trailing="TikTok · IG · YT"
           />
           <StatusRow
             status={statusFor(1)}
             label={`${FOCUS_LABEL[answers.focus]}, ${wherePhrase}`}
-            trailing={stage > 1 ? `${result.equipmentCount} plans` : undefined}
+            trailing={stage > 1 && searchDone ? `${result.equipmentCount} plans` : undefined}
           />
           <StatusRow
             status={statusFor(2)}
             label={`Fits in ${answers.minutes} minutes`}
-            trailing={stage > 2 ? `${matched.length} plan${matched.length === 1 ? '' : 's'}` : undefined}
+            trailing={found ? `${matched.length} plan${matched.length === 1 ? '' : 's'}` : undefined}
           />
         </div>
 

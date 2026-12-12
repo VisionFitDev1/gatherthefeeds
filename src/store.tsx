@@ -58,6 +58,9 @@ interface Store {
   setActivePlanId: (id: string | null) => void
   livePlans: Plan[]
   addLivePlans: (incoming: Plan[]) => void
+  onboardingLivePlans: Plan[]
+  setOnboardingLivePlans: (plans: Plan[]) => void
+  catalogPlans: Plan[]
   getPlanById: (id: string | undefined) => Plan | undefined
   saved: string[]
   toggleSaved: (id: string) => void
@@ -100,6 +103,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [excludedCreators, setExcludedCreators] = useStored<string[]>('ff.v9.excludedCreators', [])
   const [activePlanId, setActivePlanId] = useStored<string | null>('ff.v9.activePlanId', null)
   const [livePlans, setLivePlans] = useStored<Plan[]>('ff.v9.livePlans', [])
+  const [onboardingLivePlans, setOnboardingLivePlans] = useStored<Plan[]>('ff.v9.onboardingLivePlans', [])
   const [saved, setSaved] = useStored<string[]>('ff.v9.saved', [])
   const [session, setSession] = useStored<WorkoutSession | null>('ff.v9.session', null)
   const [history, setHistory] = useStored<CompletedSession[]>('ff.v9.history', [])
@@ -110,16 +114,27 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     return history.some((entry) => new Date(entry.completedAt).toDateString() === todayStr)
   }, [history])
 
+  const catalogPlans = useMemo(() => {
+    if (onboardingLivePlans.length === 0) return PLANS
+    const curatedIds = new Set(PLANS.map((p) => p.id))
+    const freshLive = onboardingLivePlans.filter((p) => !curatedIds.has(p.id))
+    return [...freshLive, ...PLANS]
+  }, [onboardingLivePlans])
+
   const matchResult = useMemo(() => {
-    if (excludedCreators.length === 0) return matchPlans(answers, PLANS)
-    const eligible = PLANS.filter((p) => !excludedCreators.includes(p.creatorHandle))
+    if (excludedCreators.length === 0) return matchPlans(answers, catalogPlans)
+    const eligible = catalogPlans.filter((p) => !excludedCreators.includes(p.creatorHandle))
     const hasEquipmentMatch = eligible.some((p) => equipmentAllowed(p, answers.where))
-    return matchPlans(answers, hasEquipmentMatch ? eligible : PLANS)
-  }, [answers, excludedCreators])
+    return matchPlans(answers, hasEquipmentMatch ? eligible : catalogPlans)
+  }, [answers, catalogPlans, excludedCreators])
 
   const getPlanById = (id: string | undefined) => {
     if (!id) return undefined
-    return PLANS.find((p) => p.id === id) ?? livePlans.find((p) => p.id === id)
+    return (
+      PLANS.find((p) => p.id === id) ??
+      onboardingLivePlans.find((p) => p.id === id) ??
+      livePlans.find((p) => p.id === id)
+    )
   }
 
   const todayPlan = useMemo(() => {
@@ -127,11 +142,12 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       const found =
         matchResult.plans.find((p) => p.id === activePlanId) ??
         PLANS.find((p) => p.id === activePlanId) ??
+        onboardingLivePlans.find((p) => p.id === activePlanId) ??
         livePlans.find((p) => p.id === activePlanId)
       if (found) return found
     }
-    return matchResult.plans[0] ?? PLANS[0]
-  }, [activePlanId, livePlans, matchResult.plans])
+    return matchResult.plans[0] ?? catalogPlans[0] ?? PLANS[0]
+  }, [activePlanId, catalogPlans, livePlans, matchResult.plans, onboardingLivePlans])
 
   const value: Store = {
     answers,
@@ -167,6 +183,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         const unpinned = all.filter((p) => !pinnedIds.has(p.id)).slice(0, Math.max(0, 30 - pinned.length))
         return [...pinned, ...unpinned]
       }),
+    onboardingLivePlans,
+    setOnboardingLivePlans,
+    catalogPlans,
     getPlanById,
     saved,
     toggleSaved: (id) =>
@@ -188,6 +207,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       setExcludedCreators([])
       setActivePlanId(null)
       setLivePlans([])
+      setOnboardingLivePlans([])
       setSaved([])
       setSession(null)
       setHistory([])

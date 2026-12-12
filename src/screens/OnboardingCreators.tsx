@@ -77,7 +77,7 @@ export default function OnboardingCreators() {
       </div>
 
       <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 px-5 pb-6 pt-10"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 px-5 pb-6 pt-10"
         style={{ background: 'linear-gradient(to bottom, transparent, rgba(0,0,0,0.92) 45%, #000000 100%)' }}
       >
         <div className="pointer-events-auto">

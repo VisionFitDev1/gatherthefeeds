@@ -102,11 +102,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [todayDone, setTodayDone] = useStored<boolean>('ff.v9.todayDone', false)
 
   const matchResult = useMemo(() => {
-    const base = matchPlans(answers, PLANS)
-    if (excludedCreators.length === 0) return base
-    const filtered = base.plans.filter((p) => !excludedCreators.includes(p.creatorHandle))
-    if (filtered.length > 0) return { ...base, plans: filtered }
-    return base
+    if (excludedCreators.length === 0) return matchPlans(answers, PLANS)
+    const eligible = PLANS.filter((p) => !excludedCreators.includes(p.creatorHandle))
+    return matchPlans(answers, eligible.length > 0 ? eligible : PLANS)
   }, [answers, excludedCreators])
 
   const todayPlan = useMemo(() => {

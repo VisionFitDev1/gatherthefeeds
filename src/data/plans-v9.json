@@ -86,7 +86,7 @@
         {
           "name": "DB Row (neutral)",
           "amount": "20 sec",
-          "frameUrl": "/assets/frames/cnt_c488ef528edb7ef82959c793369d_2.webp"
+          "frameUrl": "assets/frames/cnt_c488ef528edb7ef82959c793369d_2.webp"
         },
         {
           "name": "DB Row (supinated)",
@@ -95,7 +95,7 @@
         {
           "name": "Rear Delt Fly",
           "amount": "20 sec",
-          "frameUrl": "/assets/frames/cnt_c488ef528edb7ef82959c793369d_3.webp"
+          "frameUrl": "assets/frames/cnt_c488ef528edb7ef82959c793369d_3.webp"
         },
         {
           "name": "Single-Arm DB Row",
@@ -267,7 +267,7 @@
         {
           "name": "Neutral-Grip Dumbbell Press",
           "amount": "10–15",
-          "frameUrl": "/assets/frames/cnt_b01e21e2c1f14ea92cf7c1d068dd_2.webp"
+          "frameUrl": "assets/frames/cnt_b01e21e2c1f14ea92cf7c1d068dd_2.webp"
         },
         {
           "name": "Flat Dumbbell Press",
@@ -280,17 +280,17 @@
         {
           "name": "Flat Dumbbell Fly",
           "amount": "10–15",
-          "frameUrl": "/assets/frames/cnt_b01e21e2c1f14ea92cf7c1d068dd_3.webp"
+          "frameUrl": "assets/frames/cnt_b01e21e2c1f14ea92cf7c1d068dd_3.webp"
         },
         {
           "name": "Flat Smith Machine Bench Press",
           "amount": "10–15",
-          "frameUrl": "/assets/frames/cnt_b01e21e2c1f14ea92cf7c1d068dd_4.webp"
+          "frameUrl": "assets/frames/cnt_b01e21e2c1f14ea92cf7c1d068dd_4.webp"
         },
         {
           "name": "Dumbbell Pullover",
           "amount": "10–15",
-          "frameUrl": "/assets/frames/cnt_b01e21e2c1f14ea92cf7c1d068dd_5.webp"
+          "frameUrl": "assets/frames/cnt_b01e21e2c1f14ea92cf7c1d068dd_5.webp"
         }
       ],
       "captionQuote": "10-15 reps × 3-4 sets | Rest 45-60 sec",

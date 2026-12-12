@@ -16,6 +16,12 @@ interface PreviewState {
 const SIDE_OFFSET_PX = 174
 const SWIPE_THRESHOLD_PX = 40
 
+function resolveFrameUrl(url: string | undefined): string | undefined {
+  if (!url) return undefined
+  if (/^(https?:|data:|blob:)/.test(url)) return url
+  return `${import.meta.env.BASE_URL}${url.replace(/^\/+/, '')}`
+}
+
 export default function MoveCarousel({ plan, currentIndex, round }: MoveCarouselProps) {
   const moves = plan.moves
   const [preview, setPreview] = useState<PreviewState | null>(null)
@@ -33,7 +39,7 @@ export default function MoveCarousel({ plan, currentIndex, round }: MoveCarousel
 
   // Preload the next move's frame when a move starts
   useEffect(() => {
-    const nextUrl = moves[currentIndex + 1]?.frameUrl
+    const nextUrl = resolveFrameUrl(moves[currentIndex + 1]?.frameUrl)
     if (!nextUrl) return
     const img = new Image()
     img.src = nextUrl
@@ -127,7 +133,8 @@ export default function MoveCarousel({ plan, currentIndex, round }: MoveCarousel
           const scale = isCenter ? 1 : isAdjacent ? 0.82 : 0.76
           const opacity = isCenter ? 1 : isAdjacent ? (isEmptySlot ? 0.6 : 0.45) : 0
 
-          const frameUrl = move?.frameUrl && !failedUrls[move.frameUrl] ? move.frameUrl : undefined
+          const resolvedUrl = resolveFrameUrl(move?.frameUrl)
+          const frameUrl = resolvedUrl && !failedUrls[resolvedUrl] ? resolvedUrl : undefined
           const showKenBurns = isCenter && slotIndex === currentIndex && Boolean(frameUrl)
 
           return (

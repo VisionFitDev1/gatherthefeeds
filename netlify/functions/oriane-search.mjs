@@ -110,6 +110,8 @@ function cleanLine(raw) {
 
 function extractAmountAndName(line) {
   const cleaned = cleanLine(line)
+    .replace(/\s+(?:complete|repeat|perform|do\s+\d+\s*(?:rounds?|sets?|circuits?)|save\b|rest\b).*$/i, '')
+    .trim()
   if (!cleaned || cleaned.length < 3 || cleaned.length > 90) return null
   if (
     /^(save|follow|comment|link|dm|subscribe|like|share|complete|repeat|rest|warm[\s-]?up|cool[\s-]?down|workout:?|exercises?:?|wearing|outfit|shop)\b/i.test(

@@ -177,6 +177,12 @@ export default function Workout() {
   const finishWorkout = useCallback(
     (s: WorkoutSession, completedRoundsOverride?: number) => {
       if (!plan) return
+      if (s.log.length === 0) {
+        setLocalSession(null)
+        setStoredSession(null)
+        nav('/today', { replace: true })
+        return
+      }
       const totalReps = s.log.reduce((sum, entry) => sum + (entry.reps ?? 0), 0)
       const fullRounds =
         completedRoundsOverride ??
@@ -196,7 +202,7 @@ export default function Workout() {
       recordCompletion(completed)
       nav(`/done/${plan.id}`, { replace: true })
     },
-    [plan, recordCompletion, nav],
+    [plan, recordCompletion, setStoredSession, nav],
   )
 
   const advanceAfterMove = useCallback(

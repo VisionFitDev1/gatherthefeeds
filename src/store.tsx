@@ -151,10 +151,21 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     livePlans,
     addLivePlans: (incoming) =>
       setLivePlans((prev) => {
+        const pinnedIds = new Set<string>()
+        if (activePlanId) pinnedIds.add(activePlanId)
+        if (session?.planId) pinnedIds.add(session.planId)
+        if (lastDone?.planId) pinnedIds.add(lastDone.planId)
+        for (const id of saved) pinnedIds.add(id)
+        for (const h of history) pinnedIds.add(h.planId)
+
         const byId = new Map<string, Plan>()
         for (const p of incoming) byId.set(p.id, p)
         for (const p of prev) if (!byId.has(p.id)) byId.set(p.id, p)
-        return [...byId.values()].slice(0, 30)
+
+        const all = [...byId.values()]
+        const pinned = all.filter((p) => pinnedIds.has(p.id))
+        const unpinned = all.filter((p) => !pinnedIds.has(p.id)).slice(0, Math.max(0, 30 - pinned.length))
+        return [...pinned, ...unpinned]
       }),
     getPlanById,
     saved,

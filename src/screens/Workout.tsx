@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import {
-  PLATFORM_LABEL,
   formatAmount,
   frameForMove,
   getPlan,
@@ -10,6 +9,7 @@ import {
   type Move,
   type Plan,
 } from '../data'
+import MoveCarousel from '../components/MoveCarousel'
 import { useStore, type CompletedSession, type SetLogEntry, type WorkoutPhase, type WorkoutSession } from '../store'
 import {
   FallbackImg,
@@ -34,16 +34,19 @@ function CountdownRing({
   progress,
   label,
   sublabel,
+  accentLabel = false,
 }: {
   size: number
   progress: number
   label: string
   sublabel?: string
+  accentLabel?: boolean
 }) {
-  const stroke = 6
+  const stroke = size <= 120 ? 5 : 6
   const r = (size - stroke) / 2
   const c = 2 * Math.PI * r
   const offset = c * (1 - Math.max(0, Math.min(1, progress)))
+  const fontSize = size >= 150 ? 48 : size >= 125 ? 44 : 28
 
   return (
     <div className="relative inline-flex items-center justify-center" style={{ width: size, height: size }}>
@@ -70,8 +73,8 @@ function CountdownRing({
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         <span
-          className="font-bold leading-none text-white tabular-nums"
-          style={{ fontSize: size >= 150 ? 48 : 44 }}
+          className={`font-bold leading-none tabular-nums ${accentLabel ? 'text-[var(--accent)]' : 'text-white'}`}
+          style={{ fontSize }}
         >
           {label}
         </span>
@@ -79,6 +82,13 @@ function CountdownRing({
       </div>
     </div>
   )
+}
+
+function formatShortTimer(ms: number): string {
+  const totalSec = Math.max(0, Math.ceil(ms / 1000))
+  const m = Math.floor(totalSec / 60)
+  const s = totalSec % 60
+  return `${m}:${String(s).padStart(2, '0')}`
 }
 
 function initialTargetReps(move: Move): number {
@@ -511,66 +521,46 @@ export default function Workout() {
 
       {/* C4 / E1 / E8 ACTIVE MOVE */}
       {activePhase === 'move' && (
-        <div className="flex h-full flex-col">
-          <div className="relative h-[38%] w-full shrink-0 overflow-hidden bg-[var(--bg-secondary)]">
-            <FallbackImg
-              src={frameForMove(plan, session.moveIndex)}
-              fallbackSrc={plan.thumb}
-              initial={plan.creatorHandle}
-              className="h-full w-full"
-            />
-            <div
-              className="pointer-events-none absolute inset-0"
-              style={{
-                background:
-                  'linear-gradient(to bottom, rgba(0,0,0,0.52) 0%, rgba(0,0,0,0.08) 45%, #000000 100%)',
-              }}
-            />
-
-            <div className="absolute inset-x-4 top-4 space-y-3">
-              <div className="flex items-center justify-between">
-                <GlassIconButton label="End or pause workout" onClick={pause}>
-                  <span className="text-[18px] leading-none">×</span>
-                </GlassIconButton>
-                <div className="text-center">
-                  <div className="t-footnote font-semibold text-white">
-                    {playerKind === 'logSet'
-                      ? `Set ${session.round} of ${plan.rounds}`
+        <div className="flex h-full flex-col bg-black">
+          <div className="shrink-0 space-y-3 px-4 pb-2 pt-3">
+            <div className="flex items-center justify-between">
+              <GlassIconButton label="End or pause workout" onClick={pause}>
+                <span className="text-[18px] leading-none">×</span>
+              </GlassIconButton>
+              <div className="min-w-0 px-2 text-center">
+                <div className="t-footnote truncate font-semibold text-white">
+                  {playerKind === 'logSet'
+                    ? `Set ${session.round} of ${plan.rounds}`
+                    : plan.rounds === 1
+                      ? plan.title
                       : `Round ${session.round} of ${plan.rounds}`}
-                  </div>
-                  <div className="t-caption text-white/70 tabular-nums">{formatClock(session.elapsedMs)}</div>
                 </div>
-                <GlassIconButton label="Pause workout" onClick={pause}>
-                  <span className="text-[14px] leading-none tracking-tighter">❚❚</span>
-                </GlassIconButton>
+                <div className="t-caption text-[var(--label-secondary)] tabular-nums">
+                  {formatClock(session.elapsedMs)}
+                </div>
               </div>
-              <SegmentedProgress
-                total={totalSegments}
-                completed={completedSegments}
-                current={completedSegments}
-              />
+              <GlassIconButton label="Pause workout" onClick={pause}>
+                <span className="text-[14px] leading-none tracking-tighter">❚❚</span>
+              </GlassIconButton>
             </div>
-
-            <a
-              href={plan.url}
-              target="_blank"
-              rel="noreferrer"
-              className="glass t-caption absolute bottom-3 right-4 inline-flex h-9 items-center gap-1 rounded-full px-3.5 font-semibold text-white transition hover:bg-white/20"
-            >
-              <span>↗</span>
-              <span>Watch how on {PLATFORM_LABEL[plan.platform]}</span>
-            </a>
+            <SegmentedProgress
+              total={totalSegments}
+              completed={completedSegments}
+              current={completedSegments}
+            />
           </div>
 
-          <div className="no-scrollbar flex flex-1 flex-col overflow-y-auto px-5 pb-6 pt-3">
+          <MoveCarousel plan={plan} currentIndex={session.moveIndex} round={session.round} />
+
+          <div className="no-scrollbar flex flex-1 flex-col overflow-y-auto px-5 pb-5 pt-3">
             <p className="t-caption text-center font-semibold tracking-[0.06em] text-[var(--label-secondary)]">
               MOVE {session.moveIndex + 1} OF {plan.moves.length}
               {session.side ? ` · ${session.side === 'L' ? 'LEFT SIDE' : 'RIGHT SIDE'}` : ''}
               {playerKind === 'logSet' ? ` · TARGET ${formatAmount(currentMove.amount).toUpperCase()} REPS` : ''}
             </p>
-            <h1 className="t-title-2 mt-1.5 line-clamp-2 text-center text-white">{currentMove.name}</h1>
+            <h1 className="t-title-2 mt-1 line-clamp-2 text-center text-white">{currentMove.name}</h1>
 
-            <div className="my-auto py-4">
+            <div className="my-auto py-3">
               {playerKind === 'reps' && (
                 <div className="text-center">
                   <Stepper
@@ -580,7 +570,7 @@ export default function Workout() {
                     onDecrement={() => setRepsValue((r) => Math.max(1, r - 1))}
                     onIncrement={() => setRepsValue((r) => r + 1)}
                   />
-                  <p className="t-caption mt-3 text-[var(--label-tertiary)]">
+                  <p className="t-caption mt-2.5 text-[var(--label-tertiary)]">
                     Did fewer? Tap − before you finish.
                   </p>
                 </div>
@@ -589,14 +579,12 @@ export default function Workout() {
               {playerKind === 'timed' && (
                 <div className="flex flex-col items-center">
                   <CountdownRing
-                    size={156}
+                    size={108}
                     progress={phaseDurationMs > 0 ? phaseRemainingMs / phaseDurationMs : 0}
-                    label={String(Math.ceil(phaseRemainingMs / 1000))}
-                    sublabel="sec left"
+                    label={formatShortTimer(phaseRemainingMs)}
+                    sublabel={`of ${formatShortTimer(phaseDurationMs)}`}
+                    accentLabel
                   />
-                  <p className="t-caption mt-3 text-[var(--label-tertiary)]">
-                    Auto-advances when the timer ends.
-                  </p>
                 </div>
               )}
 

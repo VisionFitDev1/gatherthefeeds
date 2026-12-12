@@ -132,6 +132,11 @@ input[type=range].ff-range::-moz-range-thumb {
   to { transform: rotate(360deg); }
 }
 
+@keyframes kenBurns {
+  from { transform: scale(1); }
+  to { transform: scale(1.06); }
+}
+
 .anim-push { animation: pushIn 350ms cubic-bezier(0.22, 1, 0.36, 1) both; }
 .anim-slide-up { animation: slideUp 350ms cubic-bezier(0.22, 1, 0.36, 1) both; }
 .anim-check { animation: checkPop 450ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
@@ -140,3 +145,22 @@ input[type=range].ff-range::-moz-range-thumb {
 .anim-drift-down { animation: driftDown 26s linear infinite; }
 .anim-slow-zoom { animation: slowZoom 8s ease-in-out infinite; }
 .anim-spin { animation: spin 0.85s linear infinite; }
+.anim-ken-burns { animation: kenBurns 20s ease-out forwards; }
+
+.carousel-card {
+  transition: transform 350ms ease-out, opacity 350ms ease-out;
+  will-change: transform, opacity;
+}
+
+.carousel-card-dragging {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-ken-burns {
+    animation: none;
+  }
+  .carousel-card {
+    transition: opacity 250ms ease-out;
+  }
+}

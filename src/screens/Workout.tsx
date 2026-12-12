@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Navigate, useNavigate, useParams } from 'react-router-dom'
-import { getPlan, moveSeconds, PLATFORM_LABEL, repLabel, watchUrl } from '../data'
+import { getPlan, moveSeconds, PLATFORM_LABEL, repLabel } from '../data'
 import { useStore } from '../store'
 import { Avatar, Badge, GhostButton, PrimaryButton, Thumb } from '../ui'
 
@@ -80,7 +80,7 @@ export default function Workout() {
       </div>
 
       <a
-        href={watchUrl(plan, cur.m)}
+        href={plan.url}
         target="_blank"
         rel="noreferrer"
         onClick={() => secs !== null && setPaused(true)}
@@ -98,7 +98,7 @@ export default function Workout() {
           <Badge platform={plan.platform} />
         </div>
         <span className="absolute right-3 top-3 rounded-full bg-black/65 px-2.5 py-1 text-[11px] font-bold backdrop-blur">
-          ▶ {watchUrl(plan, cur.m) !== plan.url ? 'Watch move' : cur.m.t ? `Skip to ${fmt(cur.m.t)} on ${PLATFORM_LABEL[plan.platform]}` : `Watch on ${PLATFORM_LABEL[plan.platform]}`}
+          ▶ {cur.m.t ? `Skip to ${fmt(cur.m.t)} on ${PLATFORM_LABEL[plan.platform]}` : `Watch on ${PLATFORM_LABEL[plan.platform]}`}
         </span>
       </a>
 

@@ -101,7 +101,7 @@ function detectGoals(text, fallbackFocus) {
 
 function cleanLine(raw) {
   return raw
-    .replace(/^[•·\-–—*✅🔥💪⚡👉▶️\d.)\]]+\s*/u, '')
+    .replace(/^(?:[•·\-–—*✅🔥💪⚡👉▶️]+|\d+[.)\]])\s*/u, '')
     .replace(/\*{1,2}/g, '')
     .replace(/#\S+/g, '')
     .replace(/\s+/g, ' ')

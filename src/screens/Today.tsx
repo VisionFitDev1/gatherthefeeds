@@ -10,7 +10,13 @@ import {
   planSummaryLine,
   type Plan,
 } from '../data'
-import { searchOrianeWorkouts } from '../oriane'
+import {
+  OrianeSearchError,
+  clearOrianePasscode,
+  getOrianePasscode,
+  searchOrianeWorkouts,
+  setOrianePasscode,
+} from '../oriane'
 import { useStore } from '../store'
 import {
   FallbackImg,
@@ -41,10 +47,18 @@ export default function Today() {
   const [orianeError, setOrianeError] = useState<string | null>(null)
   const [orianeResults, setOrianeResults] = useState<Plan[]>([])
   const [orianeSummary, setOrianeSummary] = useState<string | null>(null)
+  const [passcodeSaved, setPasscodeSaved] = useState(() => Boolean(getOrianePasscode()))
+  const [passcodeInput, setPasscodeInput] = useState('')
+  const [passcodePrompt, setPasscodePrompt] = useState(false)
 
   const runOrianeSearch = async (queryOverride?: string) => {
     const q = (queryOverride ?? orianeQuery).trim()
     if (queryOverride !== undefined) setOrianeQuery(queryOverride)
+    if (!getOrianePasscode()) {
+      setPasscodePrompt(true)
+      setOrianeError('Enter the team passcode below to unlock live Oriane search.')
+      return
+    }
     setOrianeLoading(true)
     setOrianeError(null)
     try {
@@ -54,6 +68,7 @@ export default function Today() {
         where: answers.where,
         limit: 12,
       })
+      setPasscodePrompt(false)
       setOrianeResults(res.plans)
       if (res.plans.length > 0) {
         setOrianeSummary(`Found ${res.plans.length} playable workout${res.plans.length === 1 ? '' : 's'} from ${formatCount(res.totalMatches)} Oriane videos`)
@@ -63,10 +78,39 @@ export default function Today() {
       }
     } catch (err) {
       setOrianeSummary(null)
-      setOrianeError(err instanceof Error ? err.message : 'Live Oriane search failed')
+      if (err instanceof OrianeSearchError && err.code === 'PASSCODE_REQUIRED') {
+        clearOrianePasscode()
+        setPasscodeSaved(false)
+        setPasscodePrompt(true)
+        setOrianeError('Invalid team passcode. Please re-enter to unlock live search.')
+      } else if (err instanceof OrianeSearchError && err.code === 'ORIANE_DISABLED') {
+        setOrianeError('Live Oriane search is currently paused — showing curated workouts.')
+      } else {
+        setOrianeError(err instanceof Error ? err.message : 'Live Oriane search failed')
+      }
     } finally {
       setOrianeLoading(false)
     }
+  }
+
+  const handleSavePasscode = (e: FormEvent) => {
+    e.preventDefault()
+    const trimmed = passcodeInput.trim()
+    if (!trimmed) return
+    setOrianePasscode(trimmed)
+    setPasscodeSaved(true)
+    setPasscodeInput('')
+    setPasscodePrompt(false)
+    setOrianeError(null)
+  }
+
+  const handleClearPasscode = () => {
+    clearOrianePasscode()
+    setPasscodeSaved(false)
+    setPasscodePrompt(false)
+    setOrianeResults([])
+    setOrianeSummary(null)
+    setOrianeError(null)
   }
 
   const handleOrianeSubmit = (e: FormEvent) => {
@@ -245,37 +289,65 @@ export default function Today() {
               </GlassIconButton>
             </div>
 
-            <form onSubmit={handleOrianeSubmit} className="mt-3.5 flex items-center gap-2">
-              <input
-                type="text"
-                value={orianeQuery}
-                onChange={(e) => setOrianeQuery(e.target.value)}
-                placeholder="Search Oriane (e.g. glutes, kettlebell)..."
-                aria-label="Search Oriane live"
-                className="t-subhead h-11 min-w-0 flex-1 rounded-full bg-[var(--bg-tertiary)] px-4 text-white placeholder:text-[var(--label-tertiary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
-              />
-              <button
-                type="submit"
-                disabled={orianeLoading}
-                className="t-subhead h-11 shrink-0 rounded-full bg-[var(--accent)] px-4 font-semibold text-[var(--on-accent)] transition active:scale-95 disabled:opacity-50"
-              >
-                {orianeLoading ? '...' : 'Find'}
-              </button>
-            </form>
+            {passcodeSaved && !passcodePrompt ? (
+              <>
+                <form onSubmit={handleOrianeSubmit} className="mt-3.5 flex items-center gap-2">
+                  <input
+                    type="text"
+                    value={orianeQuery}
+                    onChange={(e) => setOrianeQuery(e.target.value)}
+                    placeholder="Search Oriane (e.g. glutes, kettlebell)..."
+                    aria-label="Search Oriane live"
+                    className="t-subhead h-11 min-w-0 flex-1 rounded-full bg-[var(--bg-tertiary)] px-4 text-white placeholder:text-[var(--label-tertiary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
+                  />
+                  <button
+                    type="submit"
+                    disabled={orianeLoading}
+                    className="t-subhead h-11 shrink-0 rounded-full bg-[var(--accent)] px-4 font-semibold text-[var(--on-accent)] transition active:scale-95 disabled:opacity-50"
+                  >
+                    {orianeLoading ? '...' : 'Find'}
+                  </button>
+                </form>
 
-            <div className="no-scrollbar mt-2.5 flex items-center gap-1.5 overflow-x-auto pb-0.5">
-              {QUICK_ORIANE_QUERIES.map((chip) => (
+                <div className="no-scrollbar mt-2.5 flex items-center gap-1.5 overflow-x-auto pb-0.5">
+                  {QUICK_ORIANE_QUERIES.map((chip) => (
+                    <button
+                      key={chip}
+                      type="button"
+                      disabled={orianeLoading}
+                      onClick={() => void runOrianeSearch(chip)}
+                      className="t-caption shrink-0 rounded-full bg-white/10 px-3 py-1 text-white/85 transition hover:bg-white/15 active:scale-95 disabled:opacity-50"
+                    >
+                      {chip}
+                    </button>
+                  ))}
+                  <button
+                    type="button"
+                    onClick={handleClearPasscode}
+                    className="t-caption ml-auto shrink-0 rounded-full px-2.5 py-1 text-[var(--label-tertiary)] transition hover:text-white"
+                  >
+                    Lock
+                  </button>
+                </div>
+              </>
+            ) : (
+              <form onSubmit={handleSavePasscode} className="mt-3.5 flex items-center gap-2">
+                <input
+                  type="password"
+                  value={passcodeInput}
+                  onChange={(e) => setPasscodeInput(e.target.value)}
+                  placeholder="Team passcode for live Oriane search..."
+                  aria-label="Team passcode for live Oriane search"
+                  className="t-subhead h-11 min-w-0 flex-1 rounded-full bg-[var(--bg-tertiary)] px-4 text-white placeholder:text-[var(--label-tertiary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
+                />
                 <button
-                  key={chip}
-                  type="button"
-                  disabled={orianeLoading}
-                  onClick={() => void runOrianeSearch(chip)}
-                  className="t-caption shrink-0 rounded-full bg-white/10 px-3 py-1 text-white/85 transition hover:bg-white/15 active:scale-95 disabled:opacity-50"
+                  type="submit"
+                  className="t-subhead h-11 shrink-0 rounded-full bg-[var(--accent)] px-4 font-semibold text-[var(--on-accent)] transition active:scale-95"
                 >
-                  {chip}
+                  Unlock
                 </button>
-              ))}
-            </div>
+              </form>
+            )}
 
             {orianeSummary && (
               <p className="t-caption mt-2 text-[var(--accent)]">{orianeSummary}</p>

@@ -1,4 +1,13 @@
+import { timingSafeEqual } from 'node:crypto'
+
 const ORIANE_ENDPOINT = 'https://connect.oriane.xyz/rest/contents/search'
+
+function safeEqual(a, b) {
+  const bufA = Buffer.from(String(a))
+  const bufB = Buffer.from(String(b))
+  if (bufA.length !== bufB.length) return false
+  return timingSafeEqual(bufA, bufB)
+}
 
 const FOCUS_KEYWORDS = {
   full: 'full body workout',
@@ -279,7 +288,7 @@ function parseOrianeItemToPlan(item, opts) {
 export async function handler(event) {
   const headers = {
     'Content-Type': 'application/json',
-    'Cache-Control': 'public, max-age=300',
+    'Cache-Control': 'private, no-store',
   }
 
   if (event.httpMethod === 'OPTIONS') {
@@ -291,6 +300,37 @@ export async function handler(event) {
       statusCode: 405,
       headers,
       body: JSON.stringify({ error: 'Method not allowed' }),
+    }
+  }
+
+  if (String(process.env.ORIANE_ENABLED || '').trim().toLowerCase() !== 'true') {
+    return {
+      statusCode: 503,
+      headers,
+      body: JSON.stringify({
+        error: 'Live Oriane search is currently paused.',
+        code: 'ORIANE_DISABLED',
+      }),
+    }
+  }
+
+  const requiredCode = (process.env.ORIANE_ACCESS_CODE || '').trim()
+  if (requiredCode) {
+    const headerKey = Object.keys(event.headers || {}).find(
+      (k) => k.toLowerCase() === 'x-oriane-passcode',
+    )
+    const providedCode = String(
+      (headerKey ? event.headers[headerKey] : '') || '',
+    ).trim()
+    if (!providedCode || !safeEqual(providedCode, requiredCode)) {
+      return {
+        statusCode: 401,
+        headers,
+        body: JSON.stringify({
+          error: 'Team passcode required for live Oriane search.',
+          code: 'PASSCODE_REQUIRED',
+        }),
+      }
     }
   }
 

@@ -9,7 +9,7 @@ import {
   matchPlans,
   type Plan,
 } from '../data'
-import { searchOrianeWorkouts } from '../oriane'
+import { getOrianePasscode, searchOrianeWorkouts } from '../oriane'
 import { useStore } from '../store'
 import { FallbackImg, SafeArea, StatusRow, type RowStatus } from '../ui'
 
@@ -49,27 +49,34 @@ export default function OnboardingFinding() {
     const t2 = window.setTimeout(() => setStage(2), 1300)
     const t3 = window.setTimeout(() => setStage(3), 1950)
 
-    searchOrianeWorkouts({
-      focus: answers.focus,
-      where: answers.where,
-      limit: 15,
-      signal: controller.signal,
-    })
-      .then((res) => {
-        setLiveScanned(res.totalMatches || null)
-        if (res.plans.length > 0) {
-          setLivePlans(res.plans)
-          setOnboardingLivePlans(res.plans)
-          addLivePlans(res.plans)
-        }
+    const passcode = getOrianePasscode()
+    if (!passcode) {
+      window.clearTimeout(timeoutId)
+      setSearchDone(true)
+    } else {
+      searchOrianeWorkouts({
+        focus: answers.focus,
+        where: answers.where,
+        limit: 15,
+        passcode,
+        signal: controller.signal,
       })
-      .catch(() => {
-        // Fallback silently to the curated catalog if Oriane is unreachable or times out
-      })
-      .finally(() => {
-        window.clearTimeout(timeoutId)
-        setSearchDone(true)
-      })
+        .then((res) => {
+          setLiveScanned(res.totalMatches || null)
+          if (res.plans.length > 0) {
+            setLivePlans(res.plans)
+            setOnboardingLivePlans(res.plans)
+            addLivePlans(res.plans)
+          }
+        })
+        .catch(() => {
+          // Fallback silently to the curated catalog if Oriane is paused, locked, unreachable, or times out
+        })
+        .finally(() => {
+          window.clearTimeout(timeoutId)
+          setSearchDone(true)
+        })
+    }
 
     return () => {
       controller.abort()
@@ -103,7 +110,9 @@ export default function OnboardingFinding() {
 
   const scannedLabel = liveScanned
     ? `Scanned ${formatCount(liveScanned)} live Oriane videos`
-    : `Searching Oriane (${SCANNED}+ creator workouts)`
+    : getOrianePasscode()
+      ? `Searching Oriane (${SCANNED}+ creator workouts)`
+      : `Scanned ${SCANNED}+ creator workouts`
 
   return (
     <SafeArea className="relative">

@@ -1,5 +1,7 @@
+import { useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { FOCUS_LABEL, WHERE_LABEL } from '../data'
+import { clearOrianePasscode, getOrianePasscode, setOrianePasscode } from '../oriane'
 import { useStore } from '../store'
 import { FallbackImg, GroupedList, SafeArea, TabBar } from '../ui'
 
@@ -17,6 +19,22 @@ function formatShortDate(iso: string): string {
 export default function Profile() {
   const { answers, history, saved, getPlanById } = useStore()
   const nav = useNavigate()
+  const [passcodeSaved, setPasscodeSaved] = useState(() => Boolean(getOrianePasscode()))
+  const [passcodeInput, setPasscodeInput] = useState('')
+
+  const handleSavePasscode = (e: FormEvent) => {
+    e.preventDefault()
+    const trimmed = passcodeInput.trim()
+    if (!trimmed) return
+    setOrianePasscode(trimmed)
+    setPasscodeSaved(true)
+    setPasscodeInput('')
+  }
+
+  const handleClearPasscode = () => {
+    clearOrianePasscode()
+    setPasscodeSaved(false)
+  }
 
   const totalMinutes = Math.round(history.reduce((sum, h) => sum + h.elapsedMs, 0) / 60_000)
 
@@ -68,6 +86,41 @@ export default function Profile() {
             <div className="flex items-center justify-between px-4 py-3">
               <span className="t-subhead text-[var(--label-secondary)]">Time</span>
               <span className="t-subhead font-semibold text-white">{answers.minutes} min</span>
+            </div>
+            <div className="mx-4 h-[0.5px] bg-[var(--separator)]" />
+            <div className="px-4 py-3">
+              <div className="flex items-center justify-between">
+                <span className="t-subhead text-[var(--label-secondary)]">Live Oriane search</span>
+                {passcodeSaved ? (
+                  <button
+                    type="button"
+                    onClick={handleClearPasscode}
+                    className="t-footnote font-semibold text-[var(--accent)]"
+                  >
+                    Unlocked · Lock
+                  </button>
+                ) : (
+                  <span className="t-caption text-[var(--label-tertiary)]">Locked</span>
+                )}
+              </div>
+              {!passcodeSaved && (
+                <form onSubmit={handleSavePasscode} className="mt-2.5 flex items-center gap-2">
+                  <input
+                    type="password"
+                    value={passcodeInput}
+                    onChange={(e) => setPasscodeInput(e.target.value)}
+                    placeholder="Enter team passcode..."
+                    aria-label="Team passcode for live Oriane search"
+                    className="t-footnote h-9 min-w-0 flex-1 rounded-full bg-[var(--bg-tertiary)] px-3.5 text-white placeholder:text-[var(--label-tertiary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
+                  />
+                  <button
+                    type="submit"
+                    className="t-footnote h-9 shrink-0 rounded-full bg-[var(--accent)] px-3.5 font-semibold text-[var(--on-accent)] transition active:scale-95"
+                  >
+                    Unlock
+                  </button>
+                </form>
+              )}
             </div>
           </GroupedList>
         </section>
